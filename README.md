@@ -1,9 +1,17 @@
-# ChemOracle · v0.5
+# ChemOracle · v0.6
 **Chemistry AI evaluation, experimental analysis and reproducible calculations**
 
 [GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/chemoracle-scientific-computing/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
 
 Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## ChemAudit · Find the factor-of-two error
+
+**[Audit guide](CHEMAUDIT.md)** · [Sample worksheet](examples/audit.txt) · [Verification engine](audit-engine.js) · [Independent checks](scripts/check_audit.py)
+
+Open **audit.html** locally or [try ChemAudit after Pages deployment](https://vivekiitb2708.github.io/chemoracle-scientific-computing/audit.html). Inspect line 4 of the sample. The amount of NaCl is correct, but the reported concentration ignores the final volume. Correct it to 0.2000 M and rerun the worksheet.
+
+Six structured checks cover neutral equation balancing, formula mass, molarity, dilution, stoichiometric ratios and unit comparisons. Export JSON or print a report. Unsupported lines stay visible for manual review. This version accepts structured text only.
 
 ## ChemEval · Try a blind chemistry review
 
