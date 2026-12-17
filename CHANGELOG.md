@@ -1,5 +1,9 @@
 # Release history
 
+## 0.5 · ChemEval
+
+Twelve constructed comparisons, shuffled response positions, reviewer rubric, JSONL import and export, and a local pair collection utility. No model performance claims.
+
 ## 0.4 · ChemData
 
 Four analysis modes, local CSV and pasted Excel data, optional Python workbook conversion, residual charts, SVG and JSON export, and an independent SciPy example check.
