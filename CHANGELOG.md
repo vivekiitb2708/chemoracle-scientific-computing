@@ -1,5 +1,17 @@
 # Release history
 
+## 0.9 · ChemReport
+
+Local HTML and print reports, reviewer notes and JSON project replay from original inputs. Shared studio navigation across all workbenches.
+
+## 0.8 · ChemReview
+
+Line-level checks for annotated spectral positions and ChemAudit calculations. English section and citation screening prompts.
+
+## 0.7 · ChemSpectra
+
+Paired spectral overlays, endpoint baseline correction, smoothing, normalization, sampled maxima, SVG and processed CSV export.
+
 ## 0.6 · ChemAudit
 
 Local worksheet checks, neutral equation balancing, unit conversion, rounding and precision flags, JSON and printable reports. Added independent decimal and stoichiometry checks. Unstructured documents and charged equations remain outside scope.
