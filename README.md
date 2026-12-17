@@ -1,9 +1,23 @@
-# ChemOracle · v0.6
+# ChemOracle · v0.9
 **Chemistry AI evaluation, experimental analysis and reproducible calculations**
 
 [GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/chemoracle-scientific-computing/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
 
 Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## Research studio · One experiment, three stages
+
+**[Workflow and scientific limits](RESEARCH.md)** · [Synthetic CSV](examples/spectral-pair.csv) · [Independent validation](scripts/check_spectra.py)
+
+Open **research.html** from the extracted repository, or [launch the studio after Pages deployment](https://vivekiitb2708.github.io/chemoracle-scientific-computing/research.html). No dependencies or API keys are needed for the browser workflow.
+
+| Stage | Try this with the included example |
+|---|---|
+| ChemSpectra · 0.7 | Compare two UV–Vis traces with candidate maxima at 450 and 466 nm and a shared peak at 580 nm. |
+| ChemReview · 0.8 | Inspect the 480 nm claim and the incorrect salt concentration. Change the draft and check the result again. |
+| ChemReport · 0.9 | Add notes. Download a standalone HTML report and save a JSON project for replay. |
+
+These modules use deterministic rules. Numerical manuscript checks require explicit annotations. The studio does not identify compounds or authenticate references.
 
 ## ChemAudit · Find the factor-of-two error
 
