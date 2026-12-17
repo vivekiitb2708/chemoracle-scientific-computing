@@ -1,0 +1,7 @@
+# Synthetic laboratory worksheet
+balance | Fe + O2 -> Fe2O3
+mass | CuSO4·5H2O | 249.68 g/mol
+molarity | NaCl | 5.844 g | 500.0 mL | 0.1000 M
+dilution | 100. mM | 5.0 mL | 25.00 mL | 20.00 mM
+ratio | 2 H2 + O2 -> 2 H2O | O2 | 1.00 mol | H2O | 1.00 mol
+compare | concentration | 0.200 M | 200 mM
