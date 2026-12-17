@@ -1,9 +1,15 @@
-# ChemOracle · v0.2
+# ChemOracle · v0.3
 **UV–Vis calibration and scientific reasoning review in your browser**
 
-[GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/-chemoracle/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
+[GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/chemoracle-scientific-computing/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
 
 Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## ChemCalc · Six local calculators
+
+Open **calc.html** for Beer–Lambert concentration, solute mass, dilution, first-order half-life, Gibbs energy and Nernst potential. Try a synthetic example, edit its inputs and export the calculation as JSON or print it. For Beer–Lambert, add standard uncertainties to see their combined effect.
+
+[Methods and local API](CHEMCALC.md) · [Release history](CHANGELOG.md)
 
 ## Try it in a minute
 
@@ -32,4 +38,4 @@ Synthetic examples only. The review prompts are constructed teaching cases. No l
 
 ## [Custom reporting pilot](PILOT.md)
 
-Interested in adapting a recurring calibration report? [Start a conversation on GitHub](https://github.com/vivekiitb2708/-chemoracle/issues) with your instrument type and desired output. Use synthetic examples only. Issues are public.
+Interested in adapting a recurring calibration report? [Start a conversation on GitHub](https://github.com/vivekiitb2708/chemoracle-scientific-computing/issues) with your instrument type and desired output. Use synthetic examples only. Issues are public.
