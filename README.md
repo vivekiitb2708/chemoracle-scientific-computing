@@ -1,4 +1,4 @@
-# ChemOracle
+# ChemOracle · v0.2
 **UV–Vis calibration and scientific reasoning review in your browser**
 
 [GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/-chemoracle/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
@@ -7,7 +7,7 @@ Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemi
 
 ## Try it in a minute
 
-Open **index.html** locally with the other files alongside it. No install, server or API key required.
+Open **index.html** locally with the other files alongside it. Move the sample slider and choose **Open workbench**. No install, server or API key required.
 
 1. Inspect six synthetic standards. At absorbance 0.412 and dilution factor 2, expect approximately 10 mg/L in the original sample.
 2. Change absorbance to 1.2. The diluted sample falls outside the standards and the original estimate is withheld.
@@ -22,7 +22,7 @@ Use unquoted comma-separated decimal pairs in ascending or arbitrary order, with
 
 - **engine.js** provides least-squares fitting, inverse prediction and range checks.
 - **app.js** draws SVG plots, handles CSV and exports local records.
-- **tests/** contains numerical and input validation checks. Run `node --test tests/engine.test.js` with Node 20+.
+- **tests/** contains numerical and input validation checks. Run `node --test` with Node 20+.
 
 The page has no analytics or upload API. Export before closing or refreshing. Keep private research data out of public repositories.
 
