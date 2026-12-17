@@ -1,9 +1,21 @@
-# ChemOracle · v0.9
+# ChemOracle · v1.0 pilot
 **Chemistry AI evaluation, experimental analysis and reproducible calculations**
 
 [GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/chemoracle-scientific-computing/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
 
 Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## Start here
+
+[Download the browser tools](https://github.com/vivekiitb2708/chemoracle-scientific-computing/archive/refs/heads/main.zip) · [Sample report source](examples/demo-report.html) · [Replay file](examples/demo-project.json) · [Lab pilot details](PILOT.md)
+
+Extract the ZIP and open **index.html** in a modern browser. No package installation or account is needed for the browser tools. Keep the folder structure intact.
+
+- **Researchers** can open **examples/demo-report.html** to inspect a 14 nm spectral discrepancy and a concentration error. Open **research.html**, select **Open JSON** and choose **examples/demo-project.json** to reproduce both findings.
+- **AI evaluation teams** can open **eval.html**, compare anonymous responses, record a verdict and export the rationale.
+- **Lab managers** can use the homepage pilot planner to compare current and trial times. The public enquiry link includes only the selected service. Keep all data and files private.
+
+The 1.0 pilot is a local browser application. No hosted accounts, paid checkout, institution-level access controls or cloud storage are included. The research JSON schema remains 0.9 for backward compatibility.
 
 ## Research studio · One experiment, three stages
 
