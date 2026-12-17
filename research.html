@@ -8,9 +8,15 @@
 </head>
 <body>
 <header><a href="index.html">⬡ ChemOracle</a><nav><a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/RESEARCH.md">Methods ↗</a><button id="theme">Light mode</button></nav></header>
-<div class="bar"><small>RESEARCH STUDIO / 0.9</small><span id="origin">Synthetic example</span></div>
+<div class="bar"><small>RESEARCH STUDIO / 1.0 PILOT</small><span id="origin">Synthetic example</span></div>
 <nav id="tabs" aria-label="Research stages"><a href="#spectra">01 · ChemSpectra</a><a href="#review">02 · ChemReview</a><a href="#report">03 · ChemReport</a></nav>
 <div class="bar"><p>Local session · Export before closing. No data is sent to a server.</p><nav><button id="blank">Start blank</button><button id="demo">Load demo</button><label class="button">Open JSON<input type="file" id="project" accept=".json"></label></nav></div>
+<details id="shelf">
+<summary>Project shelf · compare saved runs</summary>
+<p>Select up to 10 exported projects, 10 MB each and 20 MB combined. Files stay in memory until you reload, close or clear the shelf. Export edits before switching. Opening a new selection replaces the shelf.</p>
+<nav><label class="button">Load projects<input id="shelfFiles" type="file" accept=".json" multiple></label>
+<button id="emptyShelf">Clear shelf</button><a href="examples/demo-project.json" download>Download example JSON ↓</a></nav>
+<p id="shelfMessage" role="status"></p><div id="entries"></div></details>
 <div id="error" role="alert"></div>
 <main>
 <section id="spectra">
@@ -57,4 +63,5 @@
 <script src="audit-chem.js"></script><script src="audit-engine.js"></script>
 <script src="research/spectra.js"></script><script src="research/review.js"></script>
 <script src="research/report.js"></script><script src="research/studio.js"></script>
+<script src="research/shelf.js"></script>
 </body></html>
