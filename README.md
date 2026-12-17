@@ -1,9 +1,15 @@
-# ChemOracle · v0.3
+# ChemOracle · v0.4
 **UV–Vis calibration and scientific reasoning review in your browser**
 
 [GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/chemoracle-scientific-computing/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
 
 Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## ChemData · Experimental analysis
+
+Open **data.html** or [launch ChemData on Pages](https://vivekiitb2708.github.io/chemoracle-scientific-computing/data.html) after deployment. Compare three reaction orders, fit an Arrhenius line, inspect regression residuals or calculate replicate recovery. Paste two Excel columns or load a CSV. Save a vector figure and JSON record.
+
+[Methods, worked results and local workbook conversion](CHEMDATA.md)
 
 ## ChemCalc · Six local calculators
 
