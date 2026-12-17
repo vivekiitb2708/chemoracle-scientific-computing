@@ -14,6 +14,11 @@ jobs:
         with:
           node-version: 22
       - run: |
-          for script in *.js; do node --check "$script"; done
+          for script in *.js research/*.js; do node --check "$script"; done
           node --test
           python3 scripts/check_audit.py
+      - name: Check the studio in headless Chrome
+        run: |
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/research.html#report" > "$RUNNER_TEMP/studio.html"
+          grep -Fq 'Nearest candidate 466 nm' "$RUNNER_TEMP/studio.html"
+          grep -Fq 'Calculated 0.2 M' "$RUNNER_TEMP/studio.html"
