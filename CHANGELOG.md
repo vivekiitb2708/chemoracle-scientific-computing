@@ -1,5 +1,9 @@
 # Release history
 
+## 0.6 · ChemAudit
+
+Local worksheet checks, neutral equation balancing, unit conversion, rounding and precision flags, JSON and printable reports. Added independent decimal and stoichiometry checks. Unstructured documents and charged equations remain outside scope.
+
 ## 0.5 · ChemEval
 
 Twelve constructed comparisons, shuffled response positions, reviewer rubric, JSONL import and export, and a local pair collection utility. No model performance claims.
