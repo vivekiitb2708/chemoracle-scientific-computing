@@ -1,0 +1,35 @@
+# ChemOracle
+**UV–Vis calibration and scientific reasoning review in your browser**
+
+[GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/-chemoracle/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
+
+Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## Try it in a minute
+
+Open **index.html** locally with the other files alongside it. No install, server or API key required.
+
+1. Inspect six synthetic standards. At absorbance 0.412 and dilution factor 2, expect approximately 10 mg/L in the original sample.
+2. Change absorbance to 1.2. The diluted sample falls outside the standards and the original estimate is withheld.
+3. Load the demo again. Inspect residuals, download the JSON analysis or print to PDF.
+4. Open **Review lab**. Evaluate four constructed claims and export your initial verdicts and written feedback.
+
+## Bring your own standards
+
+Use unquoted comma-separated decimal pairs in ascending or arbitrary order, with optional exact header `mg_L,absorbance`. Include 3–500 rows with at least three distinct concentrations. File limit 50,000 bytes. Use matched blank correction and the same concentration unit throughout.
+
+## Engineering
+
+- **engine.js** provides least-squares fitting, inverse prediction and range checks.
+- **app.js** draws SVG plots, handles CSV and exports local records.
+- **tests/** contains numerical and input validation checks. Run `node --test tests/engine.test.js` with Node 20+.
+
+The page has no analytics or upload API. Export before closing or refreshing. Keep private research data out of public repositories.
+
+## Evidence and scope
+
+Synthetic examples only. The review prompts are constructed teaching cases. No live LLM evaluation, independent scientific validation or institutional endorsement is claimed. Exploratory use only. This prototype does not establish method validity or suitability for regulated reporting.
+
+## [Custom reporting pilot](PILOT.md)
+
+Interested in adapting a recurring calibration report? [Start a conversation on GitHub](https://github.com/vivekiitb2708/-chemoracle/issues) with your instrument type and desired output. Use synthetic examples only. Issues are public.
