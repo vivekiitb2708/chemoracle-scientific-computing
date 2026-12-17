@@ -1,14 +1,84 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ChemOracle · Analytical workbench</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a UV–Vis calibration, inspect residuals and evaluate chemistry claims locally with ChemOracle.">
+<title>ChemOracle · UV–Vis calibration studio</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#081521;color:#eff7ff;font:15px/1.55 system-ui;max-width:1180px;padding:0 4% 40px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #294150}strong{font-size:22px;letter-spacing:-1px}i,small,summary{color:#68e6ce;font-style:normal}small{font:12px monospace;letter-spacing:1px}button,input,textarea{font:inherit;border:1px solid #335063;background:#0a1a29;color:inherit;border-radius:9px;padding:10px 14px}button,summary{cursor:pointer}button:hover,button.on{border-color:#61e3ca;color:#61e3ca}button.primary{background:#70edd1;color:#07222a;font-weight:700}section{padding:38px 0 18px;background:radial-gradient(ellipse at 90% 60%,#133847,transparent 56%)}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;margin:6px 0;line-height:1.12}p,label,footer{color:#abbed1}article{background:#102333;border:1px solid #294150;padding:22px;border-radius:17px;margin-bottom:15px;min-width:0}main{display:grid;grid-template-columns:34% 1fr;gap:16px}textarea,input{width:100%;margin:6px 0 13px;font:14px/1.55 monospace}label{display:block;flex:1}textarea{resize:vertical}h2{font-size:19px;margin:0 0 12px}svg{width:100%;display:block}path{stroke-dasharray:700;animation:draw 1s ease-out}@keyframes draw{from{stroke-dashoffset:700}}@media(prefers-reduced-motion:reduce){path{animation:none}}b{display:block;font-size:21px}footer{font-size:13px;margin-top:15px}.warn{color:#ffbf72}blockquote{border-left:3px solid #68e6ce;margin:15px 0;padding-left:16px} @media(max-width:760px){main{display:block}article{padding:14px}}@media print{button,nav,input[type=file]{display:none}body,article,p,label,textarea,input{background:white;color:black}main{display:block}article{break-inside:avoid}svg{background:#102333;print-color-adjust:exact}}
-a{color:#68e6ce} 
+:root{color-scheme:dark;--ink:#eff6fa;--mint:#75f0cd;--muted:#acbfca;--line:#27444f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 22%,#103742,transparent 44%),#06131d;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1180px,91%);margin:auto}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,footer{padding:23px 0;border-bottom:1px solid var(--line)}
+strong{font-size:23px;letter-spacing:-1px}
+em,small,a:hover{color:var(--mint);font-style:normal}
+a{color:inherit;text-decoration:none}
+nav,footer,p{color:var(--muted)}
+nav,footer{font-size:14px}
+small{font:12px ui-monospace,monospace;letter-spacing:1.5px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:76px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(46px,5.2vw,76px);line-height:1.02;letter-spacing:-.065em;margin:20px 0}
+h2{font-size:clamp(30px,3vw,44px);line-height:1.13;letter-spacing:-.045em;margin:14px 0}
+h3{font-size:21px;letter-spacing:-.6px;margin:16px 0 6px}
+p{max-width:52ch}
+.intro{font-size:18px}
+.btn{display:inline-block;background:var(--mint);color:#04221e;padding:13px 19px;border-radius:9px;font-weight:700}
+.btn:hover{background:white;color:#052a30}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+figure,article{margin:0;padding:24px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(130deg,#112c39,#0a1b28)}
+figure{box-shadow:0 26px 70px #020b1466;min-width:0}
+svg{width:100%;display:block;margin:14px 0}
+#curve{stroke-dasharray:550;animation:trace 1.4s ease-out}
+@keyframes trace{from{stroke-dashoffset:550}}
+@media(prefers-reduced-motion:reduce){#curve{animation:none}}
+input{width:100%;accent-color:var(--mint);margin:12px 0 18px;cursor:pointer}
+output{font-size:25px;font-weight:650;letter-spacing:-1px}
+figure p{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 66px}
+article a,footer a{color:var(--mint)}
+article p{margin-bottom:18px}
+#pilot{border-block:1px solid var(--line);padding:44px 0}
+footer{border:0;padding-bottom:42px}
+@media(max-width:850px){.hero,.cards{grid-template-columns:1fr;gap:24px}.hero{padding:40px 0}figure{padding:16px}nav{gap:14px}.cards{margin-bottom:40px}}
 </style>
-<header><strong><i>⬡</i> ChemOracle</strong><nav><button id=lab class=on>Calibration</button><button id=review>Review lab</button></nav><small>v0.1 · LOCAL</small></header>
-<section><small>ANALYTICAL CHEMISTRY / 01</small><h1 id=head>From absorbance to <i>concentration.</i></h1><p id=sub>Fit a UV–Vis calibration, inspect residuals and check a diluted sample. Data stays in this tab.</p></section>
-<main id=workspace><article><div class=line><h2>Standards</h2><button id=reset>Load demo</button></div>
-<label>Import CSV<input type=file id=file accept=".csv"></label><label>mg/L, absorbance<textarea id=data rows=7 spellcheck=false></textarea></label>
-<div class=line><label>Sample A<input id=reading></label><label>Dilution ×<input id=dilution></label></div>
-<small id=origin></small><p>Use the same blank correction for standards and sample. Enter 1 for an undiluted sample.</p></article>
-<article id=result aria-live=polite></article></main><div id=cases hidden></div>
-<footer><a href="https://github.com/vivekiitb2708/-chemoracle/blob/main/PILOT.md">Explore a custom reporting pilot ↗</a><br>Vivek Kumar Verma · BS Chemistry, IIT Bombay · Independent AI-assisted prototype · Synthetic demos · For exploratory use only</footer>
-<script src="engine.js"></script><script src="app.js"></script></html>
+</head>
+<body>
+<header><strong><em>⬡</em> ChemOracle</strong><nav><a href="lab.html">Workbench</a><a href="lab.html#review">Review lab</a><a href="#pilot">Lab pilots</a><a href="https://github.com/vivekiitb2708/-chemoracle">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>UV–VIS ANALYSIS &nbsp; / &nbsp; v0.2</small>
+<h1>Check the curve.<br><em>Trust the range.</em></h1>
+<p class="intro">Turn absorbance readings into concentrations. Inspect the fit, account for dilution and catch samples outside your standards.</p>
+<div class="actions"><a class="btn" href="lab.html">Open workbench →</a><a href="examples/standards.csv" download>Sample CSV ↓</a></div>
+<p style="margin-top:18px;font-size:14px">Runs in your browser · No account or file transfer</p></div>
+<figure>
+<div class="row"><small>LIVE CALIBRATION</small><small>SYNTHETIC DATA</small></div>
+<svg viewBox="0 0 460 250" role="img" aria-label="Six calibration standards and an adjustable sample. The dashed line marks the sample absorbance.">
+<g stroke="#284955" id="grid"></g>
+<path id="curve" stroke="#75f0cd" stroke-width="3" fill="none"/>
+<g id="points" fill="#e8fffa"></g>
+<path id="guide" stroke="#ffc279" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<circle id="dot" r="7" fill="#ffc279" stroke="#10202c" stroke-width="2"/>
+</svg>
+<div class="row"><label for="sample">Sample absorbance</label><b id="value"></b></div>
+<input id="sample" type="range" min="0" max="1" step=".001" value=".412">
+<div class="row"><p>Original sample · 2× dilution</p><output for="sample" id="answer"></output></div>
+<p id="note"></p>
+</figure>
+</section>
+<small>WORKBENCH / 01–03</small>
+<h2>Follow the evidence.</h2>
+<div class="cards">
+<article><small>01 / ANALYSE</small><h3>Fit your standards</h3><p>Import two CSV columns. Compare measured absorbance with the fitted line and inspect each residual.</p><a href="lab.html">Run a calibration →</a></article>
+<article><small>02 / REVIEW</small><h3>Challenge a claim</h3><p>Does a near-perfect R² establish accuracy? Judge four constructed chemistry claims and compare your reasoning.</p><a href="lab.html#review">Try the review lab →</a></article>
+<article><small>03 / REPRODUCE</small><h3>Trace the calculation</h3><p>Export inputs, coefficients and residuals as JSON or print a report. Check the assumptions behind each estimate.</p><a href="https://github.com/vivekiitb2708/-chemoracle/blob/main/METHODS.md">Read the methods ↗</a></article>
+</div>
+<section id="pilot" class="row"><div><small>CUSTOM REPORTING PILOT</small><h2>One instrument. One reusable report.</h2><p>Have a recurring spreadsheet task? Explore a custom workflow for one UV–Vis export format and a report checked against your own example. Use synthetic data in public enquiries.</p></div><a class="btn" href="https://github.com/vivekiitb2708/-chemoracle/blob/main/PILOT.md">View pilot scope ↗</a></section>
+</main>
+<footer><span>Vivek Kumar Verma · BS Chemistry, IIT Bombay</span><span>Independent AI-assisted prototype · Exploratory use only</span></footer>
+<script src="engine.js"></script>
+<script src="preview.js"></script>
+</body></html>
