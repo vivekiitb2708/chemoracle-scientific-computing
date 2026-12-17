@@ -22,3 +22,9 @@ jobs:
           google-chrome --headless --disable-gpu --dump-dom "file://$PWD/research.html#report" > "$RUNNER_TEMP/studio.html"
           grep -Fq 'Nearest candidate 466 nm' "$RUNNER_TEMP/studio.html"
           grep -Fq 'Calculated 0.2 M' "$RUNNER_TEMP/studio.html"
+      - name: Check homepage widgets and sample
+        run: |
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/index.html" > "$RUNNER_TEMP/home.html"
+          grep -Fq '109.47°' "$RUNNER_TEMP/home.html"
+          grep -Fq '3.33 h/month saved' "$RUNNER_TEMP/home.html"
+          grep -Fq '10.03 mg/L' "$RUNNER_TEMP/home.html"
