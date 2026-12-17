@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemAudit · Chemistry verification</title>
+<style>
+:root{color-scheme:dark;--bg:#07141e;--card:#102432;--text:#f0f7fa;--accent:#73f1ce;--mute:#afc7d2;--line:#315061;--gold:#ffd399}
+:root.light{color-scheme:light;--bg:#eef5f5;--card:white;--text:#102733;--accent:#006856;--mute:#465d66;--line:#bfd2d6;--gold:#87490b}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 0 48px;width:min(1120px,92%);font:16px/1.55 system-ui;color:var(--text);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+header>a{font-weight:700;font-size:22px;letter-spacing:-1px}
+h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.06em;margin:24px 0 0}
+h2,h3,p{margin:8px 0 15px}
+h2{font-size:clamp(19px,2.2vw,25px);letter-spacing:-.02em;line-height:1.35}
+small{font:13px monospace;letter-spacing:1px;color:var(--accent)}
+p,footer,label,summary{color:var(--mute)}
+summary,button{cursor:pointer}
+button,select,textarea,input{font:inherit;padding:10px 13px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:9px;max-width:100%}
+button:hover,:focus-visible{outline:2px solid var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);color:var(--bg);font-weight:650}
+article,details,#result{border:1px solid var(--line);background:var(--card);padding:20px;border-radius:17px;margin:14px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair article{margin:0;min-width:0}
+.pair article+article small,#notice{color:var(--gold)}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;min-height:96px;max-height:360px;overflow:auto;color:var(--text)}
+.criteria{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+label{display:block;font-size:14px}
+select,textarea{display:block;width:100%;margin:5px 0 12px;color:var(--text);font-size:16px}
+textarea{resize:vertical}
+progress{accent-color:var(--accent);height:10px;width:100%}
+#board{white-space:pre-wrap;overflow-wrap:anywhere}
+#result{border-color:var(--accent)}
+footer{font-size:14px;margin-top:28px}
+@media(max-width:810px){.pair{grid-template-columns:1fr}.answer{min-height:0}}
+@media(max-width:440px){.criteria{grid-template-columns:1fr}article{padding:15px}}
+.layout{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.metrics div{padding:14px;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.metrics b{display:block;font-size:28px}
+.Match{color:var(--accent)}.Mismatch{color:#ff9b95}.Review{color:var(--gold)}.Unchecked{color:var(--mute)}
+.light .Mismatch{color:#aa241c}
+#worksheet,code{font:14px/1.65 ui-monospace,monospace}
+code{display:block;color:var(--mute);overflow-wrap:anywhere;white-space:pre-wrap;margin:12px 0}
+#findings article{margin:0 0 12px;border-left:4px solid currentColor;padding:16px}
+#findings p{color:var(--text);margin:7px 0}
+#findings small{color:inherit}
+#findings span{color:var(--mute);font-size:14px}
+#templates{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#templates button{font-size:13px;padding:5px 10px}
+#notice{margin:10px 0}
+#desk{margin-top:0}
+#file{width:100%}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}
+@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}}
+@media print{
+header,#desk,button,footer,details,.intro{display:none}
+.layout{display:block}
+body,.metrics div,#findings article,#findings p,#findings span,code,small,p,.metrics b{color:black!important;background:white!important}
+#findings article{break-inside:avoid}
+}
+</style></head>
+<body>
+<header><a href="index.html">⬡ ChemOracle</a><nav><a href="eval.html">ChemEval</a><a href="calc.html">ChemCalc</a><a href="data.html">ChemData</a><button id="theme">Light mode</button></nav></header>
+<main>
+<h1>ChemAudit</h1>
+<p class="intro">Check a chemistry worksheet against explicit rules. One claim per line, with fields separated by |. Everything runs locally.</p>
+<details><summary>Formats, units and limitations</summary>
+<p>Use the last field for the reported result. Use neutral formulas, integer subscripts and a middle dot for hydrates. Use # at the beginning of a line for comments. Free prose and ions are unsupported.</p>
+<code>balance | equation
+mass | formula | molar mass
+molarity | formula | mass | final volume | concentration
+dilution | stock concentration | aliquot | final volume | concentration
+ratio | balanced equation | reactant | amount | product | amount
+compare | quantity type | first value | second value</code>
+<p>Units are case sensitive. Use a space between number and unit. Mass: mg, g, kg. Volume: uL, µL, mL, L. Amount: mmol, mol. Concentration: M, mol/L, mM, mmol/L, µM, uM. Molar mass: g/mol, kg/mol.</p>
+<a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/CHEMAUDIT.md">Methods and assumptions ↗</a>
+</details>
+<div id="metrics" class="metrics" aria-live="polite"></div>
+<div class="layout">
+<article id="desk">
+<div class="row"><h2>Worksheet</h2><button id="reset">Load example</button></div>
+<label>Import plain text (.txt)<input type="file" id="file" accept=".txt,text/plain"></label>
+<p>Append a template and edit its values.</p>
+<div id="templates"></div>
+<label>Claims<textarea id="worksheet" rows="13" maxlength="50000" spellcheck="false"></textarea></label>
+<div class="row"><button id="run" class="primary">Run audit →</button><button id="clear">Clear</button></div>
+<div id="notice" role="alert"></div>
+</article>
+<section>
+<div class="row"><h2>Audit report</h2><div><button id="save">JSON ↓</button> <button id="print">Print / PDF</button></div></div>
+<small id="source"></small>
+<p>Numeric screening tolerance ±0.1%. Review flags possible excess digits. Unchecked lines need manual review. Matching arithmetic does not establish experimental validity.</p>
+<div id="findings"></div>
+</section></div>
+</main>
+<footer>v0.6 · Exploratory use only · <a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/CHEMAUDIT.md">Scientific methods</a> · <a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/PILOT.md">Custom reporting pilot</a></footer>
+<script src="audit-chem.js"></script><script src="audit-engine.js"></script><script src="audit-ui.js"></script>
+</body></html>
