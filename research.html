@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChemOracle · Research studio</title>
+<link rel="stylesheet" href="research/studio.css">
+</head>
+<body>
+<header><a href="index.html">⬡ ChemOracle</a><nav><a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/RESEARCH.md">Methods ↗</a><button id="theme">Light mode</button></nav></header>
+<div class="bar"><small>RESEARCH STUDIO / 0.9</small><span id="origin">Synthetic example</span></div>
+<nav id="tabs" aria-label="Research stages"><a href="#spectra">01 · ChemSpectra</a><a href="#review">02 · ChemReview</a><a href="#report">03 · ChemReport</a></nav>
+<div class="bar"><p>Local session · Export before closing. No data is sent to a server.</p><nav><button id="blank">Start blank</button><button id="demo">Load demo</button><label class="button">Open JSON<input type="file" id="project" accept=".json"></label></nav></div>
+<div id="error" role="alert"></div>
+<main>
+<section id="spectra">
+<h1>Compare spectral traces.</h1>
+<p>Import one trace or two on the same grid. Use absorbance for FTIR. Choose the technique before interpreting the axes.</p>
+<div class="grid">
+<article>
+<label>Technique<select id="mode"><option value="uv">UV–Vis · nm</option><option value="ir">FTIR · cm⁻¹</option><option value="raman">Raman · cm⁻¹</option></select></label>
+<label>Import CSV or TSV<input type="file" id="csvFile" accept=".txt,.csv,.tsv"></label>
+<label>Coordinates and signals · x,A or x,A,B<textarea id="csv" maxlength="500000" rows="7" spellcheck="false"></textarea></label>
+<label>Centered moving average<select id="windowSize"><option value="1">Off</option><option>3</option><option>5</option><option>7</option><option>9</option></select></label>
+<label><input type="checkbox" id="baseline"> Subtract endpoint baseline</label>
+<label><input type="checkbox" id="normalize"> Normalize each trace to 0–1</label>
+<label>Minimum height · <b id="cutoff"></b><input type="range" min="0" max="100" id="threshold"></label>
+<p>Cutoff is relative to each processed range. Candidate maxima are not molecular assignments.</p>
+</article>
+<article><h2>Signal comparison</h2><div id="plot"></div>
+<div id="signalTools" hidden><label>Inspect sample<input type="range" id="cursor" min="0" value="0"></label><output id="point"></output>
+<p id="method"></p><div class="scroll" id="peaks"></div>
+<nav><button id="vector">Save SVG</button><button id="values">Processed CSV</button><a class="primary" href="#review">Review claims →</a></nav></div></article>
+</div></section>
+<section id="review" hidden>
+<h1>Check the manuscript.</h1>
+<p>Paste English plain text. Use a separate line such as <code>PEAK: A 450 nm</code> or <code>AUDIT: mass | NaCl | 58.44 g/mol</code> for each numerical check. Ordinary prose receives limited screening only.</p>
+<div class="grid review">
+<article><label>Import plain text<input id="txtFile" type="file" accept=".txt"></label>
+<label>Draft · use standalone section headings<textarea id="manuscript" rows="18" maxlength="50000"></textarea></label>
+<p id="context"></p><button id="remove">Remove spectrum</button></article>
+<article><h2>Evidence checks</h2><p id="counts"></p><div id="issues"></div>
+<a href="#report" class="primary">Prepare report →</a></article>
+</div></section>
+<section id="report" hidden>
+<h1>Prepare a research report.</h1>
+<p>Review before sharing. HTML includes the manuscript and notes. JSON also contains the original spectral data and can be reopened here.</p>
+<div class="grid">
+<article><label>Title<input id="title" maxlength="140"></label>
+<label>Prepared by<input id="author" maxlength="100" placeholder="Name or reviewer ID"></label>
+<label>Review notes<textarea id="notes" rows="8" maxlength="5000" placeholder="Limitations, decisions and next checks"></textarea></label>
+<nav><button id="html" class="primary">Save HTML</button><button id="json">Project JSON</button><button id="print">Print / PDF</button></nav>
+<p>Exported results are exploratory. Keep confidential files private.</p></article>
+<div id="paper"></div></div></section>
+</main>
+<footer>Independent AI-assisted software · Synthetic demonstration data · <a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/PILOT.md">Discuss a reporting pilot ↗</a></footer>
+<script src="audit-chem.js"></script><script src="audit-engine.js"></script>
+<script src="research/spectra.js"></script><script src="research/review.js"></script>
+<script src="research/report.js"></script><script src="research/studio.js"></script>
+</body></html>
