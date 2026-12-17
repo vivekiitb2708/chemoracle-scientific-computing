@@ -1,0 +1,13 @@
+# Release history
+
+## 0.3 · ChemCalc
+
+Six local calculators with unit-labelled inputs, printable records and JSON export. Beer–Lambert supports optional uncertainty propagation. Navigation points to the renamed repository. Light mode is available on the calculator page.
+
+## 0.2 · Interactive preview
+
+Added the calibration slider, separate workbench and reporting pilot links.
+
+## 0.1 · Calibration workbench
+
+Introduced CSV calibration, residual plots, dilution checks and four illustrative review exercises.
