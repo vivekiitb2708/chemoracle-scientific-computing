@@ -1,9 +1,17 @@
-# ChemOracle · v0.4
-**UV–Vis calibration and scientific reasoning review in your browser**
+# ChemOracle · v0.5
+**Chemistry AI evaluation, experimental analysis and reproducible calculations**
 
 [GitHub Pages demo (after deployment)](https://vivekiitb2708.github.io/chemoracle-scientific-computing/) · [Sample CSV](examples/standards.csv) · [Methods and checks](METHODS.md)
 
 Independent AI-assisted portfolio prototype by **Vivek Kumar Verma** · BS Chemistry, IIT Bombay
+
+## ChemEval · Try a blind chemistry review
+
+**[Reviewer guide](CHEMEVAL.md)** · [12 constructed cases](eval-cases.js) · [Scoring logic](eval-engine.js) · [Model pair collector](scripts/collect_pairs.py)
+
+Open **eval.html** locally or [launch ChemEval after Pages deployment](https://vivekiitb2708.github.io/chemoracle-scientific-computing/eval.html). Start with AN01. Two responses disagree about a calibration result. Identify the decisive step, score both explanations and lock your verdict to reveal the draft reference.
+
+Bring your own model pairs for a separate session. Export reviewer feedback, primary errors and criterion-level ratings as JSONL. No live model scores are claimed.
 
 ## ChemData · Experimental analysis
 
