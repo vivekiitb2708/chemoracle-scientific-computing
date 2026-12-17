@@ -16,6 +16,14 @@ Use three synthetic standards (0, 0.01), (5, 0.41), (10, 0.81), with concentrati
 
 ### Discuss a pilot
 
-[Describe the workflow on GitHub](https://github.com/vivekiitb2708/-chemoracle/issues/new?title=UV-Vis%20reporting%20pilot). Include the file type, approximate runs per month, current manual steps and output format. Issues are public. Keep unpublished data, identifiers and confidential files private.
+[Describe the workflow on GitHub](https://github.com/vivekiitb2708/chemoracle-scientific-computing/issues/new?title=UV-Vis%20reporting%20pilot). Include the file type, approximate runs per month, current manual steps and output format. Issues are public. Keep unpublished data, identifiers and confidential files private.
 
 Exploratory research use only. Instrument qualification, regulated release decisions and method validation are outside this pilot.
+
+## Calculator workflow pilot
+
+For a lab manager whose researchers repeatedly retype stock dilutions or concentration results into a spreadsheet, test one reusable calculation template against the lab's current spreadsheet and instrument software. The standalone calculators remain available without a subscription.
+
+Ask the method owner how often the calculation occurs and who approves changes. Time ten representative synthetic records using both approaches. Record unit mistakes, manual corrections and discrepancies against an agreed reference. Estimate monthly time saved from the median time difference multiplied by monthly volume. Stop if the template changes results beyond the agreed tolerance.
+
+Offer a fixed-scope paid setup only after reviewing the results with the budget holder. Test recurring support only if templates or instrument exports change frequently. No customer demand or time savings have been measured yet.
