@@ -1,0 +1,77 @@
+const el=id=>document.getElementById(id)
+const demo=`mg_L,absorbance
+0,0.012
+2,0.169
+4,0.336
+6,0.487
+8,0.651
+10,0.811`
+const fmt=v=>Number(v.toPrecision(5))
+function chart(r,res){
+ const {lo,hi,rows,residuals,m,b}=r
+ const ys=res?residuals:rows.map(p=>p[1]).concat([m*lo+b,m*hi+b])
+ const range=Math.max(1e-10,...ys.map(Math.abs))
+ const low=res?-range:Math.min(0,...ys),high=res?range:Math.max(...ys)
+ const H=res?90:190,X=x=>75+475*(x-lo)/(hi-lo),Y=y=>18+H*(high-y)/(high-low)
+ let s='<svg viewBox="0 0 580 '+(H+55)+'" role="img" aria-label="'+(res?'Residuals':'Absorbance fit')+'"><g fill="#b9cfe1" font-size="13">'
+ for(let j=0;j<=4;j++){
+  const v=low+(high-low)*j/4,x=lo+(hi-lo)*j/4
+  s+=`<line x1="75" x2="550" y1="${Y(v)}" y2="${Y(v)}" stroke="#354e61"/><text x="68" y="${Y(v)+4}" text-anchor="end">${+v.toPrecision(3)}</text><text x="${X(x)}" y="${H+40}" text-anchor="middle">${+x.toPrecision(3)}</text>`
+ }
+ s+=`<path stroke="#69ebcf" stroke-width="2" d="M75 ${Y(res?0:m*lo+b)} L550 ${Y(res?0:m*hi+b)}"/>`
+ rows.forEach(([x,y],i)=>{const v=res?residuals[i]:y;s+=`<circle cx="${X(x)}" cy="${Y(v)}" r="5" fill="#ffc585"><title>${x} mg/L · ${fmt(v)}</title></circle>`})
+ return s+'</g></svg>'
+}
+function update(){
+ const panel=el('result')
+ try{
+ const r=fit(el('data').value,el('reading').value,el('dilution').value)
+ panel.innerHTML=`<div class=line><div><small>ORIGINAL · mg/L</small><b>${r.outside?'Withheld':fmt(r.original)}</b></div><div><small>DILUTED · mg/L</small><b>${fmt(r.c)}</b></div><div><small>R²</small><b>${fmt(r.r2)}</b></div></div>
+ <p class="${r.outside?'warn':''}">${r.outside?'Extrapolation only. Recheck the sample within the calibration range.':'Within the fitted range. Inspect residuals before reporting.'}</p>
+ <small>ABSORBANCE vs CONCENTRATION (mg/L)</small>${chart(r,false)}
+ <small>RESIDUALS (OBSERVED − FITTED) vs CONCENTRATION (mg/L)</small>${chart(r,true)}
+ <p>A = ${fmt(r.m)} × C ${r.b<0?'−':'+'} ${fmt(Math.abs(r.b))} · C₀ = (A − intercept) × ${r.d} / slope</p>
+ <div class=line><button class=primary id=save>Export analysis ↓</button><button onclick="print()">Print / PDF</button></div>`
+ el('save').onclick=()=>download('calibration.json',{source:el('origin').textContent,method:'Unweighted OLS v0.1, mg/L',...r,original:r.outside?null:r.original})
+ }catch(e){panel.textContent=e.message}
+}
+function download(name,obj){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+el('reset').onclick=()=>{
+ el('file').value='';el('data').value=demo;el('reading').value='0.412';el('dilution').value='2';el('origin').textContent='SYNTHETIC DEMO';update()
+}
+for(const id of ['data','reading','dilution'])el(id).oninput=()=>{el('origin').textContent='EDITED INPUT';update()}
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ el('data').value='';el('origin').textContent='CSV INPUT';update()
+ if(f.size>50000){el('result').textContent='Choose a CSV under 50 KB.';return}
+ el('data').value=await f.text();update()
+}
+el('reset').click()
+const cases=[
+ ['Calibration','R² = 0.9998 proves the assay is accurate.','Unsupported','A constant bias can preserve a perfect fit. Check recovery against independent reference material and examine residuals.'],
+ ['Coordination chemistry','Octahedral [Fe(CN)₆]⁴⁻ and [FeF₆]⁴⁻ must have the same spin because both contain Fe(II).','Incorrect','Both are d⁶. The strong cyanide field favours low spin with zero unpaired electrons. Fluoride favours high spin with four. Compare splitting with pairing energy.'],
+ ['Dilution','A 5.00 mL aliquot diluted to 25.00 mL reads 2.00 mg/L. The original was 10.0 mg/L assuming no analyte loss.','Supported','Conservation of solute gives 2.00 × 25.00 / 5.00 = 10.0 mg/L.'],
+ ['Precision','Three replicate readings agree within 0.1%, so matrix interference is negligible.','Unsupported','Replicates can share a systematic bias. Compare matrix-matched and solvent calibration or investigate spike recovery.']
+]
+el('cases').innerHTML=cases.map(([topic,claim],i)=>`<article><small>0${i+1} / ${topic}</small><blockquote>${claim}</blockquote><div class=line>${['Supported','Incorrect','Unsupported'].map(v=>'<button>'+v+'</button>').join('')}</div><p></p><label>Reviewer feedback<textarea rows=2></textarea></label></article>`).join('')+'<button id=export>Export reviews ↓</button>'
+const reviews=cases.map(([topic,claim])=>({topic,claim,firstVerdict:null,feedback:''}))
+document.querySelectorAll('#cases article').forEach((card,i)=>{
+ card.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+ reviews[i].firstVerdict??=btn.textContent
+ card.querySelector('p').textContent='First choice · '+reviews[i].firstVerdict+' | Reference · '+cases[i][2]+' — '+cases[i][3]
+ })
+ card.querySelector('textarea').oninput=e=>reviews[i].feedback=e.target.value
+})
+el('export').onclick=()=>download('reviews.json',{source:'Constructed examples',reviews})
+const intro=document.querySelector('section').innerHTML
+function switchTab(review){
+ el('workspace').style.display=review?'none':''
+ el('cases').hidden=!review
+ el('lab').classList.toggle('on',!review);el('review').classList.toggle('on',review)
+ document.querySelector('section').innerHTML=review?'<small>SCIENTIFIC REVIEW / 02</small><h1>Audit the <i>claim.</i></h1><p>Four constructed examples. Choose a verdict to reveal the rationale. Unsupported means the evidence is insufficient.</p>':intro
+}
+el('review').onclick=()=>switchTab(true);el('lab').onclick=()=>switchTab(false)
