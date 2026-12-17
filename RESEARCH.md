@@ -58,3 +58,9 @@ The NumPy script recomputes the baseline, smoothed and scaled intensities, and c
 ## Pilot design
 
 Ask a lab manager to select one recurring instrument export and a report format. With permission, compare ten de-identified runs against the analyst’s established workflow. Record manual preparation time, differences in reported peak positions, missed issues and false flags. Agree on acceptance criteria with the method owner before testing. Quote a fixed setup fee only after scoping column mapping, report layout and sign-off needs. No time savings or customer demand have been measured.
+
+## v1.0 project shelf
+
+Open the shelf in research.html to load up to ten v0.9-schema project JSON files and compare sample counts and screening items. Each file is limited to 10 MB and each selection to 20 MB in total. The shelf holds input snapshots only in memory. Switching between saved snapshots recalculates the analysis. Export edits before switching. Clearing the shelf does not erase the active project, source files or downloaded exports. Close the tab when finished on a shared machine.
+
+To regenerate the synthetic report and input, run **node scripts/build-sample.js** from the repository root. This writes only examples/demo-project.json and examples/demo-report.html. Run **node --test** to verify that the saved sample agrees with the calculation engine.
