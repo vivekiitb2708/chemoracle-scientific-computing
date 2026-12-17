@@ -1,5 +1,9 @@
 # Release history
 
+## 1.0 · Local pilot
+
+Added a reproducible sample report, in-memory project shelf, rotatable ideal coordination models and a pilot planner that exports a local scope brief. Retained the 0.9 project schema. No hosted account or billing service is active.
+
 ## 0.9 · ChemReport
 
 Local HTML and print reports, reviewer notes and JSON project replay from original inputs. Shared studio navigation across all workbenches.
