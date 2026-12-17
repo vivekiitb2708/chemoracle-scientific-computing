@@ -44,3 +44,9 @@ pre{white-space:pre-wrap;font:14px/1.55 monospace}
 footer{margin:32px 0}
 @media(max-width:850px){.grid{grid-template-columns:1fr}#tabs{font-size:13px;gap:5px}#tabs a{overflow-wrap:anywhere}table{font-size:13px}}
 @media print{body{width:100%;background:white}header,footer,.bar,#tabs,#error,#report>h1,#report>p,#report>.grid>article,#spectra,#review{display:none!important}.grid{display:block}#paper{border:none;padding:0}#paper article,svg,tr{break-inside:avoid}}
+
+#shelf{padding:12px 16px;border:1px solid var(--edge);border-radius:12px}
+#shelf summary{cursor:pointer;color:var(--accent)}
+#entries .bar{padding:10px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+#entries span{max-width:88%}
+@media print{#shelf{display:none}}
