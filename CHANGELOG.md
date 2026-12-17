@@ -1,5 +1,9 @@
 # Release history
 
+## 0.4 · ChemData
+
+Four analysis modes, local CSV and pasted Excel data, optional Python workbook conversion, residual charts, SVG and JSON export, and an independent SciPy example check.
+
 ## 0.3 · ChemCalc
 
 Six local calculators with unit-labelled inputs, printable records and JSON export. Beer–Lambert supports optional uncertainty propagation. Navigation points to the renamed repository. Light mode is available on the calculator page.
