@@ -16,3 +16,4 @@ jobs:
       - run: |
           for script in *.js; do node --check "$script"; done
           node --test
+          python3 scripts/check_audit.py
