@@ -1,4 +1,18 @@
-# Custom UV–Vis reporting pilot
+# ChemOracle pilot services
+
+The public browser tools are free to use. Custom services are scoped individually. No payment or contract is created by using the planner.
+
+| Pilot | Scope | Proposed acceptance test |
+|---|---|---|
+| Calibration | One UV–Vis export format and report template | Agreed reference concentrations and range warnings |
+| Spectral comparison | Two shared-grid traces and a vector plot | Compare peak locations with a method owner's reference and agreed tolerances |
+| AI response review | A matched set of chemistry response pairs | Independently adjudicate disagreements and document errors before label reuse |
+
+Use the planner in **index.html** to save a local brief. The estimated monthly hours saved equal runs per month multiplied by the difference between current and trial minutes, divided by 60. Negative savings indicate added work. Measure complete runs including corrections and separately account for setup costs. All initial values are examples.
+
+A public enquiry is only for requesting an introduction. Do not attach data, draft manuscripts, private contact information or identifiers. Before accepting work, agree privately on authorized inputs, output format, pricing, acceptance criteria and deletion terms. No regulated decision support or experimental validation is offered.
+
+## Custom UV–Vis reporting pilot
 
 **For research groups that copy instrument exports into the same spreadsheet every week.**
 
