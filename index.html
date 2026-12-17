@@ -43,17 +43,37 @@ article p{margin-bottom:18px}
 #pilot{border-block:1px solid var(--line);padding:44px 0}
 footer{border:0;padding-bottom:42px}
 @media(max-width:850px){.hero,.cards{grid-template-columns:1fr;gap:24px}.hero{padding:40px 0}figure{padding:16px}nav{gap:14px}.cards{margin-bottom:40px}}
+
+select,button,input[type=number]{font:inherit;padding:10px 12px;color:inherit;background:#081b28;border:1px solid #426171;border-radius:9px;max-width:100%}
+button{cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #ffc585;outline-offset:4px}
+#pilot{padding:48px 0;margin-top:48px}
+#pilot .hero{padding:28px 0;align-items:start}
+#pilot select{width:100%;margin:10px 0 18px}
+#pilot p{margin:10px 0}
+#pilot input{display:block}
+#pilot button{margin:16px 0}
+#pilot label{display:block}
+#pilot .row{align-items:start}
+#pilot .row label{flex:1;min-width:100px}
+#pilot output{display:block;color:var(--mint)}
+#pilot a:not(.btn){color:var(--mint)}
+#angles{font-size:17px}
+#geometry{max-width:100%}
+.model{padding:12px 0}
+#workflow{border-top:1px solid var(--line);padding-top:42px}
 </style>
 </head>
 <body>
-<header><strong><em>⬡</em> ChemOracle</strong><nav><a href="research.html">Research studio</a><a href="audit.html">ChemAudit</a><a href="eval.html">ChemEval</a><a href="data.html">ChemData</a><a href="calc.html">ChemCalc</a><a href="lab.html">Workbench</a><a href="#pilot">Lab pilots</a><a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing">GitHub ↗</a></nav></header>
+<header><strong><em>⬡</em> ChemOracle</strong><nav><a href="research.html">Research studio</a><a href="#workflow">Tools</a><a href="examples/demo-report.html">Sample report</a><a href="#pilot">Lab pilots</a><a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
-<div><small>UV–VIS ANALYSIS &nbsp; / &nbsp; v0.9</small>
-<h1>Check the curve.<br><em>Trust the range.</em></h1>
-<p class="intro">Turn absorbance readings into concentrations. Inspect the fit, account for dilution and catch samples outside your standards.</p>
-<div class="actions"><a class="btn" href="lab.html">Open workbench →</a><a href="research.html">Compare spectra →</a></div>
-<p style="margin-top:18px;font-size:14px">Runs in your browser · No account or file transfer</p></div>
+<div><small>CHEMISTRY WORKBENCH &nbsp; / &nbsp; 1.0 PILOT</small>
+<h1>Trace each claim<br><em>to the data.</em></h1>
+<p class="intro">Inspect spectra, check calculations and export a report your lab can reproduce. Explore a synthetic example before using your own data.</p>
+<div class="actions"><a class="btn" href="research.html">Open research studio →</a><a href="examples/demo-report.html">See a sample report ↗</a></div>
+<p style="margin-top:18px;font-size:14px">Local processing · No sign-in · Exploratory research</p></div>
 <figure>
 <div class="row"><small>LIVE CALIBRATION</small><small>SYNTHETIC DATA</small></div>
 <svg viewBox="0 0 460 250" role="img" aria-label="Six calibration standards and an adjustable sample. The dashed line marks the sample absorbance.">
@@ -69,23 +89,59 @@ footer{border:0;padding-bottom:42px}
 <p id="note"></p>
 </figure>
 </section>
-<small>RESEARCH STUDIO / NEW</small>
+<section id="workflow">
+<small>START HERE / THREE STEPS</small>
 <h2>From a signal to a checked report.</h2>
 <div class="cards">
 <article><small>01 / CHEMSPECTRA</small><h3>Compare two traces</h3><p>Inspect a UV–Vis overlay, try baseline correction and export a vector plot with candidate maxima.</p><a href="research.html#spectra">Explore spectra →</a></article>
 <article><small>02 / CHEMREVIEW</small><h3>Find the 14 nm discrepancy</h3><p>The example manuscript reports 480 nm. Compare its claim to the peak measured on trace B.</p><a href="research.html#review">Check the draft →</a></article>
 <article><small>03 / CHEMREPORT</small><h3>Keep the evidence together</h3><p>Combine plots, methods, findings and reviewer notes. Reopen an exported project to repeat the analysis.</p><a href="research.html#report">Preview the report →</a></article>
 </div>
-<small>WORKBENCH / 01–03</small>
+</section>
+<div class="row"><small>WORKBENCH / MORE TOOLS</small><nav><a href="data.html">Experimental analysis ↗</a><a href="calc.html">Six calculators ↗</a></nav></div>
 <h2>Follow the evidence.</h2>
 <div class="cards">
 <article><small>01 / ANALYSE</small><h3>Fit your standards</h3><p>Import two CSV columns. Compare measured absorbance with the fitted line and inspect each residual.</p><a href="lab.html">Run a calibration →</a></article>
 <article><small>02 / REVIEW</small><h3>Which answer holds up?</h3><p>Review 12 constructed chemistry pairs or import model responses. Score the science before revealing the reference.</p><a href="eval.html">Try a blind comparison →</a></article>
 <article><small>03 / AUDIT</small><h3>Catch a calculation error</h3><p>Inspect six sample claims. Trace a factor-of-two error, check atom counts and export a worksheet report.</p><a href="audit.html">Audit a worksheet →</a></article>
 </div>
-<section id="pilot" class="row"><div><small>CUSTOM REPORTING PILOT</small><h2>One instrument. One reusable report.</h2><p>Have a recurring spreadsheet task? Explore a custom workflow for one UV–Vis export format and a report checked against your own example. Use synthetic data in public enquiries.</p></div><a class="btn" href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/PILOT.md">View pilot scope ↗</a></section>
+<section class="hero model">
+<div><small>COORDINATION CHEMISTRY / INTERACTIVE</small><h2>Four ligands. Which geometry?</h2>
+<p>Switch between tetrahedral and square planar arrangements, then rotate the model to see why counting ligands alone cannot establish geometry.</p>
+<p style="margin-top:14px">Gold marks the central atom. Teal marks ligand sites. These are idealized directions, not measured bond lengths.</p>
+<div class="actions"><a class="btn" href="eval.html">Review chemistry answers →</a></div></div>
+<figure>
+<div class="row"><label for="geometry">Geometry</label><select id="geometry"><option value="tetra">Tetrahedral</option><option value="square">Square planar</option><option value="octa">Octahedral</option></select></div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Rotatable ideal coordination geometry">
+<defs><radialGradient id="ligandBall" cx="30%" cy="25%" r="76%"><stop stop-color="#edfff7"/><stop offset=".5" stop-color="#60e3c7"/><stop offset="1" stop-color="#167776"/></radialGradient>
+<radialGradient id="centerBall" cx="30%" cy="25%" r="78%"><stop stop-color="#fff9e9"/><stop offset=".5" stop-color="#ffc279"/><stop offset="1" stop-color="#a45921"/></radialGradient></defs>
+<g id="structure"></g></svg>
+<output id="angles" for="geometry"></output>
+<label>Rotation<input type="range" id="yaw" min="-180" max="180" value="32"></label>
+<label>Tilt<input type="range" id="tilt" min="-90" max="90" value="-23"></label>
+</figure></section>
+<section id="pilot"><small>WORK WITH CHEMORACLE / PILOT PLANNER</small>
+<h2>Is a custom workflow worth it?</h2>
+<p>Use the browser tools free. For a custom pilot, agree on the deliverables, fee and acceptance criteria before any work begins.</p>
+<div class="hero">
+<div><label>Choose a pilot<select id="kind"><option value="uv">UV–Vis reporting</option><option value="spectra">Paired spectral analysis</option><option value="review">Chemistry answer review</option></select></label>
+<small>PROPOSED SCOPE</small><p id="scope"></p><small>ACCEPTANCE CHECK</small><p id="accept"></p>
+<div class="actions"><a class="btn" id="request" href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/issues/new">Draft a public enquiry ↗</a></div>
+<p>GitHub issues are public. Share only a generic request. Keep files, lab identifiers and unpublished results private.</p></div>
+<article><small>TIME ESTIMATE / EDITABLE SCENARIO</small><h3>Compare two workflows</h3>
+<div class="row">
+<label>Runs/month<input id="runs" type="number" min="1" max="100000" value="20"></label>
+<label>Current min/run<input id="before" type="number" min="0" max="1440" value="25" step="any"></label>
+<label>Trial min/run<input id="after" type="number" min="0" max="1440" value="15" step="any"></label></div>
+<output id="estimate" aria-live="polite"></output>
+<p>Illustrative inputs only. Measure both times on matched runs, including corrections. Setup time is excluded.</p>
+<button id="brief">Save scope and estimate ↓</button>
+<p>The numbers stay in this tab. The public enquiry link includes only the pilot type.</p></article>
+</div></section>
 </main>
 <footer><span>Vivek Kumar Verma · BS Chemistry, IIT Bombay</span><span>Independent AI-assisted prototype · Exploratory use only</span></footer>
 <script src="engine.js"></script>
 <script src="preview.js"></script>
+<script src="geometry.js"></script>
+<script src="pilot.js"></script>
 </body></html>
