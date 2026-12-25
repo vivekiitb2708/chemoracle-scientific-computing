@@ -1,5 +1,9 @@
 name: Scientific checks
-on: [push, pull_request]
+# A pull request is tested once, not again for the push to its branch.
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
