@@ -63,7 +63,7 @@ Open **calc.html** for Beer–Lambert concentration, solute mass, dilution, firs
 
 Open **index.html** locally with the other files alongside it. Move the sample slider and choose **Open workbench**. No install, server or API key required.
 
-1. Inspect six synthetic standards. At absorbance 0.412 and dilution factor 2, expect approximately 10 mg/L in the original sample.
+1. Inspect six synthetic standards. At absorbance 0.412 and dilution factor 2, expect 10.03 ± 0.25 mg/L in the original sample (95% interval from the calibration line).
 2. Change absorbance to 1.2. The diluted sample falls outside the standards and the original estimate is withheld.
 3. Load the demo again. Inspect residuals, download the JSON analysis or print to PDF.
 4. Open **Review lab**. Evaluate four constructed claims and export your initial verdicts and written feedback.
@@ -74,7 +74,7 @@ Use unquoted comma-separated decimal pairs in ascending or arbitrary order, with
 
 ## Engineering
 
-- **engine.js** provides least-squares fitting, inverse prediction and range checks.
+- **calibration.js** is the calculation engine: weighted and unweighted fitting, sample intervals, detection limits and range checks. **engine.js** reads the calibration page's input for it.
 - **app.js** draws SVG plots, handles CSV and exports local records.
 - **tests/** contains numerical and input validation checks. Run `node --test` with Node 20+. They run on Linux, macOS and Windows.
 - **scripts/check_calibration.py** compares both line fits with exact arithmetic. **scripts/check_nist.js** compares them with certified results from NIST. See [Methods](METHODS.md#independent-checks).

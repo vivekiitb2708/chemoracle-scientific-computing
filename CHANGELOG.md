@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-Licensed the project under Apache 2.0. Added reference tests for the calibration line, including NIST certified values and exact arithmetic. Tests now run on Linux, macOS and Windows. No calculation or page has changed.
+Licensed the project under Apache 2.0. Added reference tests for the calibration line, including NIST certified values and exact arithmetic. Tests now run on Linux, macOS and Windows.
+
+Moved both line fits into one engine, **calibration.js**. It adds weighting, repeated readings, many samples, any concentration unit, confidence intervals, and detection and quantitation limits. The calibration page now shows the 95% interval and the limits, and adds both to its JSON export. Existing fields and results are unchanged.
 
 ## 1.0 · Local pilot
 

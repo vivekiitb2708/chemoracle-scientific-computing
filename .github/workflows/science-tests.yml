@@ -35,6 +35,8 @@ jobs:
           python scripts/check_calibration.py
           python scripts/check_reference.py
           python scripts/check_spectra.py
+          python scripts/check_uncertainty.py
+          node scripts/check_coverage.js
         env:
           PYTHONUTF8: '1'
 
@@ -70,3 +72,10 @@ jobs:
           grep -Fq '109.47°' "$RUNNER_TEMP/home.html"
           grep -Fq '3.33 h/month saved' "$RUNNER_TEMP/home.html"
           grep -Fq '10.03 mg/L' "$RUNNER_TEMP/home.html"
+      - name: Check the calibration page
+        run: |
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/lab.html" > "$RUNNER_TEMP/lab.html"
+          grep -Fq '95% interval: 10.03 ± 0.25 mg/L' "$RUNNER_TEMP/lab.html"
+          grep -Fq 'Detection limit 0.14 mg/L' "$RUNNER_TEMP/lab.html"
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/data.html" > "$RUNNER_TEMP/data.html"
+          grep -Fq '0.034383' "$RUNNER_TEMP/data.html"

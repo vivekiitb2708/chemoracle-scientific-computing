@@ -1,0 +1,348 @@
+{
+  "note": "Synthetic data. Expected values come from scripts/check_uncertainty.py (NumPy and SciPy).",
+  "cases": [
+    {
+      "name": "demo with three samples",
+      "standards": [
+        {
+          "x": 0,
+          "y": 0.012
+        },
+        {
+          "x": 2,
+          "y": 0.169
+        },
+        {
+          "x": 4,
+          "y": 0.336
+        },
+        {
+          "x": 6,
+          "y": 0.487
+        },
+        {
+          "x": 8,
+          "y": 0.651
+        },
+        {
+          "x": 10,
+          "y": 0.811
+        }
+      ],
+      "weighting": "none",
+      "confidence": 0.95,
+      "samples": [
+        {
+          "id": "S1",
+          "readings": [
+            0.412
+          ],
+          "dilution": 2
+        },
+        {
+          "id": "S2",
+          "readings": [
+            0.265
+          ],
+          "dilution": 1
+        },
+        {
+          "id": "S3",
+          "readings": [
+            0.598
+          ],
+          "dilution": 5
+        }
+      ],
+      "expected": {
+        "slope": 0.07988571428571434,
+        "intercept": 0.011571428571428299,
+        "s": 0.0033572948293869908,
+        "t": 2.7764451051977934,
+        "slopeSE": 0.0004012734830053763,
+        "interceptSE": 0.0024298316058223228,
+        "samples": [
+          {
+            "concentration": 10.025035765379114,
+            "standardError": 0.09078710466067588,
+            "halfWidth": 0.25206541235021335
+          },
+          {
+            "concentration": 3.172389127324751,
+            "standardError": 0.04631250207177205,
+            "halfWidth": 0.1285841196866342
+          },
+          {
+            "concentration": 36.70422031473532,
+            "standardError": 0.23445830140611043,
+            "halfWidth": 0.6509606033119842
+          }
+        ]
+      }
+    },
+    {
+      "name": "replicate standards and readings",
+      "standards": [
+        {
+          "x": 0,
+          "y": 0.01
+        },
+        {
+          "x": 0,
+          "y": 0.012
+        },
+        {
+          "x": 0,
+          "y": 0.011
+        },
+        {
+          "x": 5,
+          "y": 0.408
+        },
+        {
+          "x": 5,
+          "y": 0.412
+        },
+        {
+          "x": 5,
+          "y": 0.41
+        },
+        {
+          "x": 10,
+          "y": 0.811
+        },
+        {
+          "x": 10,
+          "y": 0.808
+        },
+        {
+          "x": 10,
+          "y": 0.813
+        }
+      ],
+      "weighting": "none",
+      "confidence": 0.99,
+      "samples": [
+        {
+          "id": "S1",
+          "readings": [
+            0.3,
+            0.304,
+            0.302
+          ],
+          "dilution": 5
+        },
+        {
+          "id": "S2",
+          "readings": [
+            0.55
+          ],
+          "dilution": 1
+        }
+      ],
+      "expected": {
+        "slope": 0.07996666666666667,
+        "intercept": 0.010722222222222182,
+        "s": 0.001853782062840151,
+        "t": 3.4994832973504924,
+        "slopeSE": 0.00015136067160941304,
+        "interceptSE": 0.0009770289340233775,
+        "samples": [
+          {
+            "concentration": 18.212449631791024,
+            "standardError": 0.07833384729378534,
+            "halfWidth": 0.2741279902218059
+          },
+          {
+            "concentration": 6.743782131443657,
+            "standardError": 0.024657809756965274,
+            "halfWidth": 0.08628959339374598
+          }
+        ]
+      }
+    },
+    {
+      "name": "wide range, 1/x",
+      "standards": [
+        {
+          "x": 0.1,
+          "y": 0.0062
+        },
+        {
+          "x": 1,
+          "y": 0.052
+        },
+        {
+          "x": 10,
+          "y": 0.51
+        },
+        {
+          "x": 50,
+          "y": 2.42
+        },
+        {
+          "x": 100,
+          "y": 5.2
+        }
+      ],
+      "weighting": "1/x",
+      "confidence": 0.95,
+      "samples": [
+        {
+          "id": "S1",
+          "readings": [
+            0.02
+          ],
+          "dilution": 1
+        },
+        {
+          "id": "S2",
+          "readings": [
+            1.2,
+            1.22
+          ],
+          "dilution": 10
+        }
+      ],
+      "expected": {
+        "slope": 0.05079495577879045,
+        "intercept": 0.0010265248073717621,
+        "s": 0.012037488777863746,
+        "t": 3.1824463052837078,
+        "slopeSE": 0.000955074095517729,
+        "interceptSE": 0.003633601146390163,
+        "samples": [
+          {
+            "concentration": 0.3735306961434674,
+            "standardError": 0.16132434114337849,
+            "halfWidth": 0.5134060534240733
+          },
+          {
+            "concentration": 238.0105379868128,
+            "standardError": 9.306827353191348,
+            "halfWidth": 29.618478324077156
+          }
+        ]
+      }
+    },
+    {
+      "name": "wide range, 1/x2",
+      "standards": [
+        {
+          "x": 0.1,
+          "y": 0.0062
+        },
+        {
+          "x": 1,
+          "y": 0.052
+        },
+        {
+          "x": 10,
+          "y": 0.51
+        },
+        {
+          "x": 50,
+          "y": 2.42
+        },
+        {
+          "x": 100,
+          "y": 5.2
+        }
+      ],
+      "weighting": "1/x2",
+      "confidence": 0.95,
+      "samples": [
+        {
+          "id": "S1",
+          "readings": [
+            0.02
+          ],
+          "dilution": 1
+        },
+        {
+          "id": "S2",
+          "readings": [
+            1.2,
+            1.22
+          ],
+          "dilution": 10
+        }
+      ],
+      "expected": {
+        "slope": 0.05051609352749756,
+        "intercept": 0.0011517998528762065,
+        "s": 0.0015265668714020953,
+        "t": 3.1824463052837078,
+        "slopeSE": 0.000785844372510911,
+        "interceptSE": 0.00017483899008857734,
+        "samples": [
+          {
+            "concentration": 0.3731127811152718,
+            "standardError": 0.012365334103286926,
+            "halfWidth": 0.039352011830604106
+          },
+          {
+            "concentration": 239.29962032576967,
+            "standardError": 6.314961916732964,
+            "halfWidth": 20.097027219914143
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero standard left out of 1/x2",
+      "standards": [
+        {
+          "x": 0,
+          "y": 0.001
+        },
+        {
+          "x": 0.1,
+          "y": 0.0062
+        },
+        {
+          "x": 1,
+          "y": 0.052
+        },
+        {
+          "x": 10,
+          "y": 0.51
+        },
+        {
+          "x": 50,
+          "y": 2.42
+        },
+        {
+          "x": 100,
+          "y": 5.2
+        }
+      ],
+      "weighting": "1/x2",
+      "confidence": 0.95,
+      "samples": [
+        {
+          "id": "S1",
+          "readings": [
+            0.3
+          ],
+          "dilution": 1
+        }
+      ],
+      "expected": {
+        "slope": 0.05051609352749756,
+        "intercept": 0.0011517998528762065,
+        "s": 0.0015265668714020953,
+        "t": 3.1824463052837078,
+        "slopeSE": 0.000785844372510911,
+        "interceptSE": 0.00017483899008857734,
+        "samples": [
+          {
+            "concentration": 5.915900840282729,
+            "standardError": 0.20031590658396642,
+            "halfWidth": 0.6374946167977003
+          }
+        ]
+      }
+    }
+  ]
+}
