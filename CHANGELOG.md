@@ -8,6 +8,8 @@ Moved both line fits into one engine, **calibration.js**. It adds weighting, rep
 
 Added warnings for curved data, a suspicious standard, missing weighting, poor read-back, a high blank, weak samples and an uncertain slope. The page marks affected results for review, offers 1/x and 1/x² weighting, and accepts an absorbance limit. The JSON export lists every check.
 
+Added a reader for instrument and spreadsheet text files. It handles UTF-16, tabs, semicolons, decimal commas, quotes and any column names. The calibration page uses it for files and pasted columns, states how the numbers were read, and adds the file's fingerprint to the JSON export. The 50 KB file limit is now 10 MB.
+
 ## 1.0 · Local pilot
 
 Added a reproducible sample report, in-memory project shelf, rotatable ideal coordination models and a pilot planner that exports a local scope brief. Retained the 0.9 project schema. No hosted account or billing service is active.

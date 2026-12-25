@@ -44,10 +44,21 @@ function verdictText({samples:[s]}){
  if(s.verdict==='no problem found')return '<p id=verdict>These checks found no problem. This does not show that the result is right. Look at the residual graph before reporting.</p>'
  return `<p id=verdict class=warn><b>${s.verdict==='withheld'?'Withheld':'Review before reporting'}</b>${s.reasons.map(escapeText).join('<br>')}</p>`
 }
+let openedFile=null
+function showNote(text){el('readnote').textContent=text;el('readnote').hidden=!text}
+// The page's own comma format is used as it is. Other pasted tables go through the reader.
+function standardsText(){
+ const text=el('data').value,own=/^\s*(?:mg_L,absorbance\s*\n)?(?:[^,;\t\n]*,[^,;\t\n]*(?:\n|$))+\s*$/
+ if(openedFile||!text.trim()||(own.test(text)&&(text.trim().startsWith('mg_L,absorbance')||!/[a-z]{2}/i.test(text))))return text
+ const read=standardsFrom(fileReader.readText(text),fileReader.suggest)
+ showNote(read.note)
+ return read.text
+}
 function update(){
  const panel=el('result')
  try{
- const r=fit(el('data').value,el('reading').value,el('dilution').value,{weighting:el('weighting').value,maxAbsorbance:el('maximum').value,check:true})
+ if(!openedFile)showNote('')
+ const r=fit(standardsText(),el('reading').value,el('dilution').value,{weighting:el('weighting').value,maxAbsorbance:el('maximum').value,check:true})
  panel.innerHTML=`<div class=line><div><small>ORIGINAL · mg/L</small><b>${r.outside?'Withheld':fmt(r.original)}</b></div><div><small>DILUTED · mg/L</small><b>${fmt(r.c)}</b></div><div><small>R²</small><b>${fmt(r.r2)}</b></div></div>
  ${verdictText(r.review)}
  ${rangeText(r)}
@@ -56,7 +67,7 @@ function update(){
  ${checkList(r.review)}
  <p>A = ${fmt(r.m)} × C ${r.b<0?'−':'+'} ${fmt(Math.abs(r.b))} · C₀ = (A − intercept) × ${r.d} / slope</p>
  <div class=line><button class=primary id=save>Export analysis ↓</button><button onclick="print()">Print / PDF</button></div>`
- el('save').onclick=()=>download('calibration.json',{source:el('origin').textContent,method:r.weighting==='none'?'Unweighted OLS v0.1, mg/L':'Least squares with '+r.weighting+' weighting, mg/L',...r,original:r.outside?null:r.original})
+ el('save').onclick=()=>download('calibration.json',{source:el('origin').textContent,...(openedFile?{file:openedFile}:{}),method:r.weighting==='none'?'Unweighted OLS v0.1, mg/L':'Least squares with '+r.weighting+' weighting, mg/L',...r,original:r.outside?null:r.original})
  }catch(e){panel.textContent=e.message}
 }
 function download(name,obj){
@@ -65,14 +76,23 @@ function download(name,obj){
  link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
 }
 el('reset').onclick=()=>{
- el('file').value='';el('data').value=demo;el('reading').value='0.412';el('dilution').value='2';el('weighting').value='none';el('maximum').value='';el('origin').textContent='SYNTHETIC DEMO';update()
+ openedFile=null;el('file').value='';el('data').value=demo;el('reading').value='0.412';el('dilution').value='2';el('weighting').value='none';el('maximum').value='';el('origin').textContent='SYNTHETIC DEMO';update()
 }
-for(const id of ['data','reading','dilution','weighting','maximum'])el(id).oninput=()=>{el('origin').textContent='EDITED INPUT';update()}
+for(const id of ['data','reading','dilution','weighting','maximum'])el(id).oninput=()=>{
+ if(id==='data')openedFile=null
+ el('origin').textContent=openedFile?'FILE INPUT':'EDITED INPUT';update()
+}
 el('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
- el('data').value='';el('origin').textContent='CSV INPUT';update()
- if(f.size>50000){el('result').textContent='Choose a CSV under 50 KB.';return}
- el('data').value=await f.text();update()
+ openedFile=null;showNote('');el('data').value='';el('origin').textContent='FILE INPUT'
+ el('result').textContent='Reading the file…'
+ try{
+  if(f.size>10000000)throw Error('Choose a file under 10 MB.')
+  const opened=fileReader.readFile(new Uint8Array(await f.arrayBuffer()),{name:f.name})
+  if(e.target.files[0]!==f)return
+  const read=standardsFrom(opened,fileReader.suggest)
+  el('data').value=read.text;openedFile=opened.file;showNote(f.name+'. '+read.note);update()
+ }catch(error){if(e.target.files[0]===f)el('result').textContent=error.message}
 }
 el('reset').click()
 const cases=[
