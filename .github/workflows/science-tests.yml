@@ -41,6 +41,8 @@ jobs:
           python scripts/check_spectra.py
           python scripts/check_uncertainty.py
           node scripts/check_coverage.js
+          python scripts/check_warnings.py
+          node scripts/simulate_warnings.js
         env:
           PYTHONUTF8: '1'
 
@@ -81,5 +83,6 @@ jobs:
           google-chrome --headless --disable-gpu --dump-dom "file://$PWD/lab.html" > "$RUNNER_TEMP/lab.html"
           grep -Fq '95% interval: 10.03 ± 0.25 mg/L' "$RUNNER_TEMP/lab.html"
           grep -Fq 'Detection limit 0.14 mg/L' "$RUNNER_TEMP/lab.html"
+          grep -Fq 'These checks found no problem' "$RUNNER_TEMP/lab.html"
           google-chrome --headless --disable-gpu --dump-dom "file://$PWD/data.html" > "$RUNNER_TEMP/data.html"
           grep -Fq '0.034383' "$RUNNER_TEMP/data.html"
