@@ -1,5 +1,9 @@
 # Release history
 
+## Unreleased
+
+Licensed the project under Apache 2.0. Added reference tests for the calibration line, including NIST certified values and exact arithmetic. Tests now run on Linux, macOS and Windows. No calculation or page has changed.
+
 ## 1.0 · Local pilot
 
 Added a reproducible sample report, in-memory project shelf, rotatable ideal coordination models and a pilot planner that exports a local scope brief. Retained the 0.9 project schema. No hosted account or billing service is active.

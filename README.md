@@ -76,7 +76,8 @@ Use unquoted comma-separated decimal pairs in ascending or arbitrary order, with
 
 - **engine.js** provides least-squares fitting, inverse prediction and range checks.
 - **app.js** draws SVG plots, handles CSV and exports local records.
-- **tests/** contains numerical and input validation checks. Run `node --test` with Node 20+.
+- **tests/** contains numerical and input validation checks. Run `node --test` with Node 20+. They run on Linux, macOS and Windows.
+- **scripts/check_calibration.py** compares both line fits with exact arithmetic. **scripts/check_nist.js** compares them with certified results from NIST. See [Methods](METHODS.md#independent-checks).
 
 The page has no analytics or upload API. Export before closing or refreshing. Keep private research data out of public repositories.
 
@@ -87,3 +88,7 @@ Synthetic examples only. The review prompts are constructed teaching cases. No l
 ## [Custom reporting pilot](PILOT.md)
 
 Interested in adapting a recurring calibration report? [Start a conversation on GitHub](https://github.com/vivekiitb2708/chemoracle-scientific-computing/issues) with your instrument type and desired output. Use synthetic examples only. Issues are public.
+
+## Licence
+
+[Apache License 2.0](LICENSE). You may use, change and redistribute the code, including commercially, under its terms. The licence does not cover the project name.
