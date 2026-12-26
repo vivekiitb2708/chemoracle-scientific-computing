@@ -98,7 +98,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: |
-          python -m pip install --quiet playwright==1.55.0
+          python -m pip install --quiet playwright==1.63.0
           python -m playwright install --with-deps ${{ matrix.engine }}
           python scripts/check_pages.py ${{ matrix.engine }}
         env:
