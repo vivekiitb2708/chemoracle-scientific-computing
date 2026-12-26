@@ -1,0 +1,2 @@
+# Exact file comparisons in the tests need the same line endings everywhere.
+* text=auto eol=lf

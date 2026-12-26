@@ -9,7 +9,7 @@ def batch(lines):
     script = """const text=require('node:fs').readFileSync(0,'utf8')
 console.log(JSON.stringify(require('./audit-engine').audit(text).checks))"""
     return json.loads(subprocess.check_output(
-        ["node", "-e", script], input="\n".join(lines), text=True))
+        ["node", "-e", script], input="\n".join(lines), encoding="utf-8"))
 
 
 def verify():

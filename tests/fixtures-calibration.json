@@ -1,0 +1,70 @@
+{
+  "note": "Synthetic data. Expected values are exact rational least-squares results rounded to double precision. Recompute with: python scripts/check_calibration.py",
+  "cases": [
+    {
+      "name": "demo",
+      "csv": "0,0.012\n2,0.169\n4,0.336\n6,0.487\n8,0.651\n10,0.811",
+      "reading": "0.412",
+      "dilution": "2",
+      "expected": {
+        "slope": 0.07988571428571428,
+        "intercept": 0.011571428571428571,
+        "r2": 0.9998990842761407,
+        "original": 10.025035765379114,
+        "slopeSE": 0.0004012734830053754
+      }
+    },
+    {
+      "name": "saturating response",
+      "csv": "0,0\n2,0.2497\n4,0.4681\n6,0.6594\n8,0.8268\n10,0.9732",
+      "reading": "0.47",
+      "dilution": "1",
+      "expected": {
+        "slope": 0.09698,
+        "intercept": 0.04463333333333333,
+        "r2": 0.9906692962458274,
+        "original": 4.386127723929333,
+        "slopeSE": 0.00470592534294089
+      }
+    },
+    {
+      "name": "mistyped standard",
+      "csv": "0,0.012\n2,0.169\n4,0.336\n6,0.847\n8,0.651\n10,0.811",
+      "reading": "0.412",
+      "dilution": "2",
+      "expected": {
+        "slope": 0.08502857142857143,
+        "intercept": 0.04585714285714286,
+        "r2": 0.830355507990105,
+        "original": 8.612231182795698,
+        "slopeSE": 0.01921643110699268
+      }
+    },
+    {
+      "name": "wide range",
+      "csv": "0.1,0.0062\n1,0.052\n10,0.51\n50,2.42\n100,5.2",
+      "reading": "0.02",
+      "dilution": "1",
+      "expected": {
+        "slope": 0.051593769162341194,
+        "intercept": -0.024711242410633317,
+        "r2": 0.9987780245740073,
+        "original": 0.8666015903964717,
+        "slopeSE": 0.0010419176041257159
+      }
+    },
+    {
+      "name": "replicates",
+      "csv": "0,0.010\n0,0.012\n0,0.011\n5,0.408\n5,0.412\n5,0.410\n10,0.811\n10,0.808\n10,0.813",
+      "reading": "0.300",
+      "dilution": "5",
+      "expected": {
+        "slope": 0.07996666666666667,
+        "intercept": 0.010722222222222222,
+        "r2": 0.9999749218639414,
+        "original": 18.087397526747257,
+        "slopeSE": 0.00015136067160941415
+      }
+    }
+  ]
+}

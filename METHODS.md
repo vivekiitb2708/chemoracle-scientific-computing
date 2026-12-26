@@ -14,3 +14,12 @@ Standards should have negligible concentration error. Check linear response, ind
 - Enter 1.2 for the sample and 2 for dilution. Check JSON has outside true and original null.
 - Inspect print preview. Use JSON for a complete record of long input tables.
 - Select a verdict, change it and export. Confirm the first verdict is preserved.
+
+## Independent checks
+
+These checks cover the arithmetic of the unweighted straight-line fit. They do not show that a laboratory method, instrument or result is suitable.
+
+- **Exact arithmetic.** `python scripts/check_calibration.py` recomputes five synthetic calibrations with Python fractions, which have no rounding error. Both line fits must agree within 1 part in 10 billion.
+- **NIST certified values.** `node scripts/check_nist.js` downloads the [Norris dataset](https://itl.nist.gov/div898/strd/lls/data/Norris.shtml) and applies the same limit. The data is NIST Standard Reference Data and is not stored in this repository. If you are offline, pass the path of a copy you already have.
+
+Three of the five synthetic cases show known limits of the current calibration page. It gives a result without naming the problem when the response is curved, when one standard is mistyped, and when a wide range needs weighting. The tests record that arithmetic so that later changes are deliberate.
