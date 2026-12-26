@@ -8,7 +8,7 @@ Standards should have negligible concentration error. Check linear response, ind
 
 ## Calculation engine
 
-`calibration.js` holds the only straight-line fit. The calibration page and ChemData both use it. The calibration page still takes one sample in mg/L with an unweighted fit. Many samples, repeated readings, other units and weighting are ready in the engine, and reach the page with the new import screen.
+`calibration.js` holds the only straight-line fit. The calibration page and ChemData both use it. The calibration page takes one sample in mg/L, with a choice of weighting. Many samples, repeated sample readings and other units are ready in the engine, and reach the page with the new import screen.
 
 ### Weighting
 
@@ -27,7 +27,7 @@ The interval includes the calibration line and the scatter of the sample reading
 
 ### Detection and quantitation limits
 
-Detection limit = 3.3σ / slope and quantitation limit = 10σ / slope, one of the approaches in ICH Q2(R2). The result states which σ was used: scatter about the line, error of the intercept, or at least three blank readings. The guideline asks for calibration samples in the range of the limits themselves, and for the limits to be checked with real samples near them. A limit below the lowest standard is therefore labelled an estimate. With weighting, the scatter about the line is not a valid σ, so blanks or the intercept must be chosen.
+Detection limit = 3.3σ / slope and quantitation limit = 10σ / slope, one of the approaches in ICH Q2(R2). The result states which σ was used: scatter about the line, error of the intercept, or at least three blank readings. The guideline asks for calibration samples in the range of the limits themselves, and for the limits to be checked with real samples near them. A limit below the lowest standard is therefore labelled an estimate. With weighting, the scatter about the line is not a valid σ, so blanks or the intercept must be chosen. The calibration page then uses the intercept.
 
 ### Blank subtraction
 
@@ -43,6 +43,56 @@ The built-in synthetic standards, with a sample reading of 0.412 and a dilution 
 4. standard error = 2 × (0.00335729 / 0.0798857) × √(1 + 1/6 + 0.01252² / 70) = 0.0907871
 5. t for 4 degrees of freedom = 2.77645, so the interval is 10.03 ± 0.25 mg/L
 6. detection limit = 3.3 × 0.00335729 / 0.0798857 = 0.14 mg/L, quantitation limit = 0.42 mg/L
+
+## Checks and warnings
+
+`checks.js` looks for problems and names the most likely cause first. When a warning explains the others, the remaining checks say "Not judged until the problem above is settled". A result with a warning is shown and marked for review. A result outside the standards is withheld. No standard is removed and no weighting is chosen automatically.
+
+"No problem found" means only that these checks found nothing. It does not show that a result is right.
+
+| Check | Limit | Result |
+|---|---|---|
+| Zero standard | Reads as high as the lowest standard | Warning |
+| Weighting | Standards span 20 times or more, and growing scatter describes the readings better than constant scatter | Warning |
+| Straight line | Adding a squared term improves the fit: p below 0.01, or 0.01 to 0.05 | Warning, or note |
+| Suspicious standard | One reading lies far from a line through the others: p below 0.01, or 0.01 to 0.05, multiplied by the number of readings | Warning, or note |
+| Read-back | A standard reads back more than 15% from its stated value, or 20% for the lowest | Warning |
+| Slope | (t × slope error / slope)² above 0.05 | Warning |
+| High absorbance | Above a limit entered by the user. There is no default | Warning |
+| Weak sample | Below the detection or quantitation limit | Review |
+| Sample range | Outside the lowest or highest standard | Withheld |
+| Number of standards | Fewer than five different concentrations, following ICH Q2(R2) | Note |
+| Readings per standard | Fewer than three at any standard | Note |
+| Even scatter | Highest standard scatters more than the lowest: p below 0.05, three or more readings each | Note |
+
+The 15% and 20% limits come from FDA guidance for measuring drugs in biological samples. They are a starting point, not a UV–Vis standard. The calculation accepts other limits, but the page does not offer them yet.
+
+Weighting compares two descriptions of the scatter by their likelihood. If a standard also reads back badly, the better description is suggested. If not, growing scatter must be about 50 times more likely.
+
+Readings are printed to a few decimals. The checks never treat scatter as smaller than the rounding in the last printed digit. Without this rule, a quiet instrument that prints three decimals gave false warnings in about 9% of good calibrations.
+
+### How often the warnings are right
+
+Each value comes from 4,000 simulated calibrations. Run `node scripts/simulate_warnings.js` to repeat them. "Right" means no warning for good data, and the correct cause for bad data.
+
+| Simulated data | One reading | Three readings |
+|---|---|---|
+| Good calibration | 98.0% | 98.0% |
+| Good, quiet instrument, 3 decimals | 100.0% | 99.3% |
+| Good, wide range with even noise | 96.9% | 98.0% |
+| Strong curve, up to 8% wrong | 97.1% | 100.0% |
+| Moderate curve, up to 4% wrong | 60.1% | 100.0% |
+| Mild curve, up to 2% wrong | 17.2% | 98.2% |
+| One reading 20% wrong | 74.3% | 84.5% |
+| Wide range, noise 3% of signal | 97.7% | 100.0% |
+| The same data after choosing 1/x² | 97.8% | 97.8% |
+| Wide range, low standards too weak | 57.7% | 65.3% |
+
+- So 2% to 3% of good calibrations get a false warning. A further 1% to 13% get a note about a curve, a standard or scatter.
+- With one reading per standard, mild curves are usually missed. Three readings find nearly all of them.
+- A 20% error on the blank or on a weak standard can be smaller than the noise, so it cannot be seen.
+- When low standards are too weak, most other cases get a warning about the zero standard, which is also reasonable advice.
+- Real instruments can behave differently. These rates have not been measured on laboratory data.
 
 ## Manual browser checks
 
@@ -63,4 +113,6 @@ These checks cover the arithmetic of the straight-line fit, intervals and limits
 - **SciPy.** `python scripts/check_uncertainty.py` recomputes weighting, intervals and t values by a different route, using the full covariance matrix.
 - **Coverage.** `node scripts/check_coverage.js` simulates 20,000 samples per case. The 95% interval contained the true value in 95.0% to 95.2% of samples when the chosen weighting matched the data. With no weighting on data that needed it, this fell to 86.6%.
 
-Three of the five synthetic cases show known limits of the current calibration page. It gives a result without naming the problem when the response is curved, when one standard is mistyped, and when a wide range needs weighting. The tests record that arithmetic so that later changes are deliberate.
+- **Warnings.** `python scripts/check_warnings.py` recomputes the curve, suspicious-standard and scatter probabilities for 300 simulated calibrations with SciPy.
+
+Three of the five synthetic cases are faulty on purpose: a curved response, a mistyped standard, and a wide range that needs weighting. Each must give its own warning.

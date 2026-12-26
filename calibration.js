@@ -62,9 +62,12 @@ const calibration=(()=>{
     }
     throw Error('Could not calculate the confidence interval.')
   }
+  // Chance of a value at least this far from zero (t), or at least this large (F).
+  const tailT=(t,df)=>incompleteBeta(df/(df+t*t),df/2,0.5)
+  const tailF=(f,df1,df2)=>incompleteBeta(df2/(df2+df1*f),df2/2,df1/2)
   function studentT(confidence,df){
     if(!(confidence>0&&confidence<1)||!Number.isInteger(df)||df<1)throw Error('Check the confidence level and number of standards.')
-    const outside=t=>incompleteBeta(df/(df+t*t),df/2,0.5)
+    const outside=t=>tailT(t,df)
     let lo=0,hi=1
     while(outside(hi)>1-confidence){hi*=2;if(hi>1e12)throw Error('Confidence level is too high.')}
     for(let i=0;i<200&&hi-lo>1e-14*hi;i++){
@@ -136,6 +139,6 @@ const calibration=(()=>{
     const detection=3.3*sigma/model.slope,quantitation=10*sigma/model.slope
     return {basis,sigma,detection,quantitation,lowestStandard:lowest,belowStandards:quantitation<lowest}
   }
-  return {line,calibrate,estimate,limits,studentT,weightings:Object.keys(weightings)}
+  return {line,calibrate,estimate,limits,studentT,tailT,tailF,weightings:Object.keys(weightings)}
 })()
 if(typeof module!=='undefined')module.exports=calibration
