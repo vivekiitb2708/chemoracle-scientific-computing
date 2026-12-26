@@ -6,6 +6,27 @@ For a sample reading A, invert the line as (A − intercept) / slope. Multiply b
 
 Standards should have negligible concentration error. Check linear response, independent errors and approximately constant variance. Repeated rows receive equal weight. No automatic outlier deletion or matrix correction is provided. Weighting is never chosen for you. A high R² alone cannot demonstrate accuracy.
 
+## Reading files
+
+`reader.js` turns an exported text file into tables of numbers. It runs on your computer and never changes the file.
+
+1. Record the name, size and SHA-256 fingerprint. The calibration page adds these to its JSON export. If you edit the numbers afterwards, they are removed.
+2. Work out how the text is stored: UTF-8, UTF-16 or older Western text.
+3. Try tab, semicolon, vertical bar and comma, then spaces. Keep the one that gives the largest table of numbers.
+4. Decide between decimal point and decimal comma from the whole file. If 1,234 could mean either, say that the mark is not clear.
+5. Find the column names, keep the settings above the table as information, and list any text found among the numbers.
+
+A reading marked OVER, NaN or similar is reported with its line number. It is never dropped or replaced. Excel, PDF and binary instrument files are refused with the next step to take.
+
+The reader does not decide units, wavelength, column meaning or which rows are standards. It only offers suggestions from column names. The calibration page states that it uses the first column as concentration in mg/L and the second as absorbance. It stops if the names suggest another order, another unit or a spectrum.
+
+| Source | Status |
+|---|---|
+| Thermo Genesys 30 and 150, VISIONlite, NanoDrop 8000, Eight and One | Tested on 21 published test files |
+| Agilent, Shimadzu, PerkinElmer, Hach, Jasco and others | Not tested. No files available yet |
+
+For 19 of the 21 files, `node scripts/check_instrument_files.js` compares the numbers with results published by [allotropy](https://github.com/Benchling-Open-Source/allotropy), an independent reader. All 4,598 published absorbance and concentration values were found in the right row or column. The other two files have no published result. The files are not stored in this repository.
+
 ## Calculation engine
 
 `calibration.js` holds the only straight-line fit. The calibration page and ChemData both use it. The calibration page takes one sample in mg/L, with a choice of weighting. Many samples, repeated sample readings and other units are ready in the engine, and reach the page with the new import screen.
@@ -97,7 +118,7 @@ Each value comes from 4,000 simulated calibrations. Run `node scripts/simulate_w
 ## Manual browser checks
 
 - Open index.html and confirm both plots show six points.
-- Import examples/standards.csv and compare with the default fit.
+- Import examples/standards.csv and compare with the default fit. The page should state that it read 6 rows separated by comma.
 - Clear the dilution field and confirm prior results disappear.
 - Enter 1.2 for the sample and 2 for dilution. Check JSON has outside true and original null.
 - Inspect print preview. Use JSON for a complete record of long input tables.

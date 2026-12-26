@@ -70,7 +70,7 @@ Open **index.html** locally with the other files alongside it. Move the sample s
 
 ## Bring your own standards
 
-Use unquoted comma-separated decimal pairs in ascending or arbitrary order, with optional exact header `mg_L,absorbance`. Include 3–500 rows with at least three distinct concentrations. File limit 50,000 bytes. Use matched blank correction and the same concentration unit throughout.
+Open a CSV or text file, or paste two columns from a spreadsheet: concentration in mg/L, then absorbance. Commas, tabs, semicolons or spaces work, with a decimal point or a decimal comma and any column names. The page states how it read the numbers. Check them against your file. Files with more columns, including most instrument exports, need the two columns copied out for now. Save Excel workbooks as CSV first. Include 3–500 rows with at least three distinct concentrations. Use matched blank correction and the same concentration unit throughout.
 
 ## Engineering
 
@@ -78,6 +78,7 @@ Use unquoted comma-separated decimal pairs in ascending or arbitrary order, with
 - **app.js** draws SVG plots, handles CSV and exports local records.
 - **tests/** contains numerical and input validation checks. Run `node --test` with Node 20+. They run on Linux, macOS and Windows.
 - **checks.js** looks for problems such as curved data or a mistyped standard and marks the result for review. See [how often the warnings are right](METHODS.md#how-often-the-warnings-are-right).
+- **reader.js** reads text exported by instruments and spreadsheets. See [Reading files](METHODS.md#reading-files).
 - **scripts/check_calibration.py** compares both line fits with exact arithmetic. **scripts/check_nist.js** compares them with certified results from NIST. See [Methods](METHODS.md#independent-checks).
 
 The page has no analytics or upload API. Export before closing or refreshing. Keep private research data out of public repositories.
