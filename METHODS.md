@@ -42,6 +42,18 @@ For 19 of the 21 files, `node scripts/check_instrument_files.js` compares the nu
 
 A template is a small file that you save and open yourself. It holds column names, the unit, wavelength, weighting, absorbance limit, and the names and concentrations of blanks and standards. It does not hold sample names or readings. If a new file lacks something in the template, the page lists it and leaves it open.
 
+## Report and project file
+
+`calibration-report.js` calculates once and uses the same numbers for the page, report, CSV and project.
+
+- **Report.** Results first, then graphs, standards, checks, method and sign-off lines. A typical run prints on one A4 or US Letter page. More samples continue on further pages. Save it as an HTML file, or print it to PDF.
+- **CSV.** One line for each sample, with up to eight figures. Withheld values are empty. Names that start with =, +, - or @ get an apostrophe, because spreadsheets can run them as formulas.
+- **Project.** Holds the original instrument file, every choice, the report details and the calculated numbers. Treat it like the original data.
+
+When a project is opened, the page checks the file against its fingerprint, reads it again, repeats the calculation and compares the numbers with the saved ones. A difference above 1 part in a billion is listed. The fingerprint finds damage and accidental changes. It is not a signature, so it cannot show who made a project or stop someone from making a new one.
+
+`node scripts/build-calibration-example.js` rebuilds [the example project](examples/calibration-project.json) and [its report](examples/calibration-report.html). The data is synthetic.
+
 ## Calculation engine
 
 `calibration.js` holds the only straight-line fit. The calibration page and ChemData both use it. The calibration page takes one sample in mg/L, with a choice of weighting. Use `calibrate.html` for many samples, repeated sample readings and other units.

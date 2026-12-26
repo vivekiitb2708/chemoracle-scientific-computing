@@ -79,6 +79,31 @@ jobs:
           node-version: 22
       - run: node scripts/check_instrument_files.js allotropy
 
+  people:
+    name: Click through (${{ matrix.engine }}, ${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, engine: chromium}
+          - {os: ubuntu-latest, engine: firefox}
+          - {os: macos-latest, engine: webkit}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install --quiet playwright==1.63.0
+          python -m playwright install --with-deps ${{ matrix.engine }}
+          python scripts/check_pages.py ${{ matrix.engine }}
+        env:
+          PYTHONUTF8: '1'
+
   browser:
     name: Pages in Chrome
     runs-on: ubuntu-latest
@@ -111,3 +136,8 @@ jobs:
           google-chrome --headless --disable-gpu --dump-dom "file://$PWD/calibrate.html#example" > "$RUNNER_TEMP/calibrate.html"
           grep -Fq 'Of 4 samples: 3 with no problem found, 1 withheld.' "$RUNNER_TEMP/calibrate.html"
           grep -Fq '36.70' "$RUNNER_TEMP/calibrate.html"
+          grep -Fq 'Save project' "$RUNNER_TEMP/calibrate.html"
+      - name: Print the example report on one page
+        run: |
+          google-chrome --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$RUNNER_TEMP/report.pdf" "file://$PWD/examples/calibration-report.html"
+          test "$(grep -a -c -E '/Type ?/Page$|/Type ?/Page[^s]' "$RUNNER_TEMP/report.pdf")" = 1

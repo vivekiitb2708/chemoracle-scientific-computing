@@ -61,7 +61,7 @@ Open **calc.html** for Beer–Lambert concentration, solute mass, dilution, firs
 
 ## Calibrate from an instrument file
 
-Open **calibrate.html** and choose **Try an example**, or open your own export. Confirm the columns, mark blanks, standards and samples, and enter the standard concentrations. Every sample gets a concentration with a 95% interval and a status. Save the settings as a template for the next file. See [how it works](METHODS.md#choosing-columns-and-marking-rows).
+Open **calibrate.html** and choose **Try an example**, or open your own export. Confirm the columns, mark blanks, standards and samples, and enter the standard concentrations. Every sample gets a concentration with a 95% interval and a status. Print a one-page report or save it as PDF, export the results as CSV, and save a project that repeats the calculation later. Save the settings as a template for the next file. The repository includes [an example report](examples/calibration-report.html). See [how it works](METHODS.md#choosing-columns-and-marking-rows).
 
 ## Try it in a minute
 
@@ -81,6 +81,7 @@ Open a CSV or text file, or paste two columns from a spreadsheet: concentration 
 - **calibration.js** is the calculation engine: weighted and unweighted fitting, sample intervals, detection limits and range checks. **engine.js** reads the calibration page's input for it.
 - **app.js** draws SVG plots, handles CSV and exports local records.
 - **tests/** contains numerical and input validation checks. Run `node --test` with Node 20+. They run on Linux, macOS and Windows.
+- **scripts/check_pages.py** uses the pages like a person would, in Chromium, Firefox and WebKit.
 - **checks.js** looks for problems such as curved data or a mistyped standard and marks the result for review. See [how often the warnings are right](METHODS.md#how-often-the-warnings-are-right).
 - **reader.js** reads text exported by instruments and spreadsheets. See [Reading files](METHODS.md#reading-files).
 - **scripts/check_calibration.py** compares both line fits with exact arithmetic. **scripts/check_nist.js** compares them with certified results from NIST. See [Methods](METHODS.md#independent-checks).
