@@ -35,6 +35,17 @@ const calibration=(()=>{
       r2:new Set(y).size===1?null:1-rss/tss}
   }
 
+  // Readings are printed to a few decimals. Scatter smaller than that rounding means nothing,
+  // so nothing may treat the readings as more precise than their last printed digit.
+  // Returns the variance of rounding: (last digit)² / 12.
+  function rounding(values){
+    const places=values.map(y=>{
+      const m=String(y).match(/^-?\d*\.?(\d*)(?:e([+-]\d+))?$/)
+      return m?m[1].length-Number(m[2]||0):0
+    })
+    return 10**(-2*Math.max(...places))/12
+  }
+
   // Student t quantile from the regularized incomplete beta function.
   function logGamma(z){
     const c=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,
@@ -82,11 +93,11 @@ const calibration=(()=>{
     if(!Object.hasOwn(weightings,weighting))throw Error('Choose no weighting, 1/x or 1/x².')
     if(!Array.isArray(standards)||standards.length<3||standards.length>500)throw Error('Use 3–500 standards.')
     if(typeof unit!=='string'||!unit.trim()||unit.length>30)throw Error('Enter a concentration unit of up to 30 characters.')
-    const rows=standards.map(({x,y},i)=>{
+    const rows=standards.map(({x,y,label},i)=>{
       finite(x,'the concentration of standard '+(i+1))
       finite(y,'the absorbance of standard '+(i+1))
       if(x<0)throw Error('Use nonnegative concentrations.')
-      return {x,y,used:weighting==='none'||x>0}
+      return {x,y,used:weighting==='none'||x>0,...(label?{label:String(label)}:{})}
     })
     const used=rows.filter(r=>r.used),x=used.map(r=>r.x)
     if(new Set(x).size<3)throw Error('Use at least three distinct concentrations'+(used.length<rows.length?' above zero for weighting.':'.'))
@@ -94,6 +105,7 @@ const calibration=(()=>{
     if(!(model.slope>0))throw Error('Expected a positive calibration slope.')
     if(![model.slope,model.intercept,model.s,model.slopeSE,model.interceptSE].every(Number.isFinite))throw Error('Numerical range exceeded.')
     const t=studentT(confidence,model.df)
+    const floor=rounding(used.map(r=>r.y))*model.sumWeights/model.n,sigma=Math.sqrt(Math.max(model.s**2,floor))
     const points=rows.map(r=>{
       const fitted=model.intercept+model.slope*r.x,readBack=(r.y-model.intercept)/model.slope
       return {...r,weight:r.used?weightings[weighting].at(r.x):0,fitted,residual:r.y-fitted,readBack,
@@ -101,10 +113,10 @@ const calibration=(()=>{
     })
     const {slope,intercept,slopeSE,interceptSE,r2,s,n,df,sumWeights,xMean,yMean,sxx}=model
     return {unit:unit.trim(),weighting,weightingLabel:weightings[weighting].label,confidence,t,
-      slope,intercept,slopeSE,interceptSE,r2,s,n,df,sumWeights,xMean,yMean,sxx,
+      slope,intercept,slopeSE,interceptSE,r2,s,sigma,limitedByRounding:sigma>s,n,df,sumWeights,xMean,yMean,sxx,
       low:Math.min(...x),high:Math.max(...x),points,zeroStandardsLeftOut:rows.length-used.length,
       // Above about 0.05 the slope is too uncertain for the interval formula to be trusted.
-      slopeUncertainty:(t*slopeSE/slope)**2}
+      slopeUncertainty:(t*sigma/Math.sqrt(sxx)/slope)**2}
   }
   function estimate(model,{id='',readings,dilution=1}){
     if(!Array.isArray(readings)||!readings.length||readings.length>100)throw Error('Enter 1–100 readings for each sample.')
@@ -118,7 +130,7 @@ const calibration=(()=>{
     const result={id,readings:[...readings],dilution,absorbance:y,measured:x,concentration,status,interval:null}
     if(status!=='in range')return result
     const at=weightings[model.weighting].at(x)
-    const se=model.s/model.slope*Math.sqrt(1/(at*readings.length)+1/model.sumWeights+(x-model.xMean)**2/model.sxx)
+    const se=model.sigma/model.slope*Math.sqrt(1/(at*readings.length)+1/model.sumWeights+(x-model.xMean)**2/model.sxx)
     const half=model.t*se*dilution
     return {...result,interval:{confidence:model.confidence,standardError:se*dilution,halfWidth:half,
       low:concentration-half,high:concentration+half,reliable:model.slopeUncertainty<=0.05}}
@@ -127,18 +139,24 @@ const calibration=(()=>{
     let sigma
     if(basis==='residual'){
       if(model.weighting!=='none')throw Error('With weighting, use blank readings or the intercept for the limits.')
-      sigma=model.s
-    }else if(basis==='intercept')sigma=model.interceptSE
+      sigma=model.sigma
+    }else if(basis==='intercept')sigma=model.sigma*Math.sqrt(1/model.sumWeights+model.xMean**2/model.sxx)
     else if(basis==='blank'){
       if(!Array.isArray(blanks)||blanks.length<3)throw Error('Enter at least three blank readings.')
       blanks.forEach(v=>finite(v,'the blank absorbance'))
       const m=mean(blanks)
-      sigma=Math.sqrt(sum(blanks.map(v=>(v-m)**2))/(blanks.length-1))
+      sigma=Math.sqrt(Math.max(sum(blanks.map(v=>(v-m)**2))/(blanks.length-1),rounding(blanks)))
     }else throw Error('Choose residual, intercept or blank for the limits.')
     const lowest=Math.min(...model.points.filter(p=>p.x>0).map(p=>p.x))
     const detection=3.3*sigma/model.slope,quantitation=10*sigma/model.slope
     return {basis,sigma,detection,quantitation,lowestStandard:lowest,belowStandards:quantitation<lowest}
   }
-  return {line,calibrate,estimate,limits,studentT,tailT,tailF,weightings:Object.keys(weightings)}
+  // A result and its range, both rounded to the decimal place of the two-figure range.
+  function formatRange(value,half){
+    if(!(half>0))return Number(value.toPrecision(5))+' ± 0'
+    const two=Number(half.toPrecision(2)),places=Math.min(12,Math.max(0,1-Math.floor(Math.log10(two))))
+    return value.toFixed(places)+' ± '+two.toFixed(places)
+  }
+  return {formatRange,rounding,line,calibrate,estimate,limits,studentT,tailT,tailF,weightings:Object.keys(weightings)}
 })()
 if(typeof module!=='undefined')module.exports=calibration

@@ -106,3 +106,8 @@ jobs:
           grep -Fq 'These checks found no problem' "$RUNNER_TEMP/lab.html"
           google-chrome --headless --disable-gpu --dump-dom "file://$PWD/data.html" > "$RUNNER_TEMP/data.html"
           grep -Fq '0.034383' "$RUNNER_TEMP/data.html"
+      - name: Check the instrument file page
+        run: |
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/calibrate.html#example" > "$RUNNER_TEMP/calibrate.html"
+          grep -Fq 'Of 4 samples: 3 with no problem found, 1 withheld.' "$RUNNER_TEMP/calibrate.html"
+          grep -Fq '36.70' "$RUNNER_TEMP/calibrate.html"

@@ -27,9 +27,24 @@ The reader does not decide units, wavelength, column meaning or which rows are s
 
 For 19 of the 21 files, `node scripts/check_instrument_files.js` compares the numbers with results published by [allotropy](https://github.com/Benchling-Open-Source/allotropy), an independent reader. All 4,598 published absorbance and concentration values were found in the right row or column. The other two files have no published result. The files are not stored in this repository.
 
+## Choosing columns and marking rows
+
+`calibrate.html` turns an instrument file into results. `mapping.js` holds the rules.
+
+- Nothing is chosen for you. A new file starts with no columns, no unit and no marked rows. Suggestions from names appear beside a button and are used only when you press it.
+- Each row is marked as blank, standard, sample or left out. Results appear only when every row is marked.
+- A blank is used as a standard at zero.
+- A row that is left out is listed with the results, with your reason or "No reason given".
+- Samples with the same name are treated separately unless you choose to average them.
+- Typed numbers may use a point or a comma. 1,234 is refused because it could mean two things.
+- Up to 500 rows can be marked. Spectra need another tool.
+- With weighting, the detection limit uses the blanks when there are three or more, and otherwise the intercept.
+
+A template is a small file that you save and open yourself. It holds column names, the unit, wavelength, weighting, absorbance limit, and the names and concentrations of blanks and standards. It does not hold sample names or readings. If a new file lacks something in the template, the page lists it and leaves it open.
+
 ## Calculation engine
 
-`calibration.js` holds the only straight-line fit. The calibration page and ChemData both use it. The calibration page takes one sample in mg/L, with a choice of weighting. Many samples, repeated sample readings and other units are ready in the engine, and reach the page with the new import screen.
+`calibration.js` holds the only straight-line fit. The calibration page and ChemData both use it. The calibration page takes one sample in mg/L, with a choice of weighting. Use `calibrate.html` for many samples, repeated sample readings and other units.
 
 ### Weighting
 
@@ -45,6 +60,8 @@ For a sample read p times, with mean absorbance A and x₀ = (A − intercept) /
 w₀ is the weight at x₀. Without weighting, w₀ = 1 and Σw = n, which gives the usual textbook expression. See Hibbert, *Analyst* 2006, 131, 1273 (doi:10.1039/B615398D) and Appendix E.4 of the Eurachem/CITAC guide *Quantifying Uncertainty in Analytical Measurement*.
 
 The interval includes the calibration line and the scatter of the sample reading. It leaves out pipetting, dilution, sample preparation, errors in the standards and differences between days. It is approximate. When (t × slope error / slope)² is above 0.05, the slope is too uncertain and the interval is marked as unreliable.
+
+When the standards fit the line better than their last printed digit can show, the scatter is taken as the rounding of that digit, (last digit) / √12. Without this rule, three readings that happen to fit exactly would give a range of ± 0 and a detection limit near zero. A note says when it is used. Concentrations do not change.
 
 ### Detection and quantitation limits
 
@@ -82,11 +99,12 @@ The built-in synthetic standards, with a sample reading of 0.412 and a dilution 
 | High absorbance | Above a limit entered by the user. There is no default | Warning |
 | Weak sample | Below the detection or quantitation limit | Review |
 | Sample range | Outside the lowest or highest standard | Withheld |
+| Printed digits | The standards fit better than their last printed digit allows | Note |
 | Number of standards | Fewer than five different concentrations, following ICH Q2(R2) | Note |
 | Readings per standard | Fewer than three at any standard | Note |
 | Even scatter | Highest standard scatters more than the lowest: p below 0.05, three or more readings each | Note |
 
-The 15% and 20% limits come from FDA guidance for measuring drugs in biological samples. They are a starting point, not a UV–Vis standard. The calculation accepts other limits, but the page does not offer them yet.
+The 15% and 20% limits come from FDA guidance for measuring drugs in biological samples. They are a starting point, not a UV–Vis standard. The calculation accepts other limits, but the pages do not offer them yet.
 
 Weighting compares two descriptions of the scatter by their likelihood. If a standard also reads back badly, the better description is suggested. If not, growing scatter must be about 50 times more likely.
 

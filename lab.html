@@ -11,7 +11,7 @@ a{color:#68e6ce} select{font:14px/1.55 monospace;width:100%;margin:6px 0 13px;pa
 <label>Open a CSV or text file<input type=file id=file accept=".csv,.txt,.tsv,.dat,.asc"></label><label>mg/L, absorbance<textarea id=data rows=7 spellcheck=false></textarea></label><p id=readnote role=status hidden></p>
 <div class=line><label>Sample A<input id=reading></label><label>Dilution ×<input id=dilution></label></div>
 <div class=line><label>Weighting<select id=weighting><option value="none">None</option><option value="1/x">1/x</option><option value="1/x2">1/x²</option></select></label><label>Absorbance limit<input id=maximum placeholder="Optional"></label></div>
-<small id=origin></small><p>Use the same blank correction for standards and sample. Enter 1 for an undiluted sample.</p></article>
+<small id=origin></small><p>Use the same blank correction for standards and sample. Enter 1 for an undiluted sample.</p><p><a href="calibrate.html">Open an instrument file with sample names, or calibrate many samples →</a></p></article>
 <article id=result aria-live=polite></article></main><div id=cases hidden></div>
 <footer><a href="https://github.com/vivekiitb2708/chemoracle-scientific-computing/blob/main/PILOT.md">Explore a custom reporting pilot ↗</a><br>Vivek Kumar Verma · BS Chemistry, IIT Bombay · Independent AI-assisted prototype · Synthetic demos · For exploratory use only</footer>
 <script src="calibration.js"></script><script src="checks.js"></script><script src="reader.js"></script><script src="engine.js"></script><script src="app.js"></script><script>if(location.hash==="#review")document.getElementById("review").click()</script></html>

@@ -55,6 +55,16 @@ test('a poorly known slope marks the interval as unreliable',()=>{
   assert.equal(estimate(model,{readings:[0.25]}).interval.reliable,false)
   assert.equal(estimate(calibrate({standards:demo}),{readings:[0.412]}).interval.reliable,true)
 })
+test('readings that fit perfectly are not treated as perfectly known',()=>{
+  const at=(...y)=>calibrate({standards:y.map((v,i)=>({x:i+1,y:v}))})
+  const model=at(0.027,0.037,0.047),last=0.001/Math.sqrt(12)
+  assert.equal(model.limitedByRounding,true)
+  near(model.sigma,last)
+  near(limits(model).quantitation,10*last/model.slope)
+  assert.ok(estimate(model,{readings:[0.04]}).interval.halfWidth>0.1)
+  near(limits(calibrate({standards:demo}),{basis:'blank',blanks:[0.012,0.012,0.012]}).sigma,last)
+  assert.equal(calibrate({standards:demo}).limitedByRounding,false)
+})
 test('inputs are not changed',()=>{
   const standards=structuredClone(demo),readings=[0.412]
   estimate(calibrate({standards}),{readings}).readings.push(1)

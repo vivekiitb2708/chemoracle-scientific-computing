@@ -59,6 +59,10 @@ Open **calc.html** for Beer–Lambert concentration, solute mass, dilution, firs
 
 [Methods and local API](CHEMCALC.md) · [Release history](CHANGELOG.md)
 
+## Calibrate from an instrument file
+
+Open **calibrate.html** and choose **Try an example**, or open your own export. Confirm the columns, mark blanks, standards and samples, and enter the standard concentrations. Every sample gets a concentration with a 95% interval and a status. Save the settings as a template for the next file. See [how it works](METHODS.md#choosing-columns-and-marking-rows).
+
 ## Try it in a minute
 
 Open **index.html** locally with the other files alongside it. Move the sample slider and choose **Open workbench**. No install, server or API key required.
@@ -70,7 +74,7 @@ Open **index.html** locally with the other files alongside it. Move the sample s
 
 ## Bring your own standards
 
-Open a CSV or text file, or paste two columns from a spreadsheet: concentration in mg/L, then absorbance. Commas, tabs, semicolons or spaces work, with a decimal point or a decimal comma and any column names. The page states how it read the numbers. Check them against your file. Files with more columns, including most instrument exports, need the two columns copied out for now. Save Excel workbooks as CSV first. Include 3–500 rows with at least three distinct concentrations. Use matched blank correction and the same concentration unit throughout.
+Open a CSV or text file, or paste two columns from a spreadsheet: concentration in mg/L, then absorbance. Commas, tabs, semicolons or spaces work, with a decimal point or a decimal comma and any column names. The page states how it read the numbers. Check them against your file. For files with sample names or more columns, open **calibrate.html** instead. Save Excel workbooks as CSV first. Include 3–500 rows with at least three distinct concentrations. Use matched blank correction and the same concentration unit throughout.
 
 ## Engineering
 

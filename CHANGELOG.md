@@ -10,6 +10,10 @@ Added warnings for curved data, a suspicious standard, missing weighting, poor r
 
 Added a reader for instrument and spreadsheet text files. It handles UTF-16, tabs, semicolons, decimal commas, quotes and any column names. The calibration page uses it for files and pasted columns, states how the numbers were read, and adds the file's fingerprint to the JSON export. The 50 KB file limit is now 10 MB.
 
+Added **calibrate.html**. It opens an instrument file, asks the user to confirm columns and mark each row, and gives results for many samples in any unit. Settings can be saved as a template file. Nothing is chosen without confirmation.
+
+Ranges and limits no longer treat readings as more exact than their last printed digit. This only widens ranges for standards that fit almost perfectly. Concentrations are unchanged.
+
 ## 1.0 · Local pilot
 
 Added a reproducible sample report, in-memory project shelf, rotatable ideal coordination models and a pilot planner that exports a local scope brief. Retained the 0.9 project schema. No hosted account or billing service is active.
