@@ -21,8 +21,7 @@ S4,0.930
 `
 const separators=['tab','semicolon','vertical bar','comma','spaces']
 const levelNames={warning:'Warning',note:'Note',pass:'No issue',skipped:'Not tested'}
-const digits=v=>String(Number(v.toPrecision(5)))
-let bytes=null,fileName='',result=null,table=null,mapping=null,template=null,decimalConfirmed=false,ticket=0
+let bytes=null,fileName='',result=null,table=null,mapping=null,template=null,decimalConfirmed=false,ticket=0,analysis=null,synthetic=false,previewTimer=0
 
 function say(text,error=false){$('openMessage').textContent=text;$('openMessage').className=error?'error':''}
 function openBytes(data,name,options={}){
@@ -34,10 +33,11 @@ function openBytes(data,name,options={}){
   if(template)useTemplate()
   showColumns();showRows();update()
   for(const id of ['columns','rows','results'])$(id).hidden=false
+  if(!$('d-reported').value)$('d-reported').value=today()
 }
 function close(){
-  bytes=result=table=mapping=null
-  for(const id of ['columns','rows','results'])$(id).hidden=true
+  bytes=result=table=mapping=analysis=null
+  for(const id of ['columns','rows','results','report'])$(id).hidden=true
 }
 function useTemplate(){
   const {mapping:filled,missing,marked}=tableMapping.applyTemplate(template,table)
@@ -92,50 +92,22 @@ function showRows(){
 }
 const rowGuesses=()=>mapping.columns.name===null?[]:mapping.rows.map((r,i)=>({r,name:tableMapping.nameOf(table,mapping,i)})).map(g=>({...g,type:tableMapping.suggestType(g.name)})).filter(g=>g.type&&!g.r.type)
 
-function chart(model,estimates){
-  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg')
-  const add=(tag,a,text)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;svg.append(n)}
-  const shown=estimates.filter(s=>s.status==='in range'),top=Math.max(...model.points.map(p=>p.y),model.intercept+model.slope*model.high),low=Math.min(0,...model.points.map(p=>p.y))
-  const X=x=>64+540*x/model.high,Y=y=>250-220*(y-low)/(top-low)
-  svg.setAttribute('viewBox','0 0 630 310');svg.setAttribute('role','img');svg.setAttribute('aria-label','Absorbance against concentration, with the fitted line, standards and samples')
-  svg.setAttribute('font-size','13');svg.setAttribute('fill','#1c2422')
-  for(let i=0;i<=4;i++){
-    const y=low+(top-low)*i/4,x=model.high*i/4
-    add('path',{d:`M64 ${Y(y)}H604`,stroke:'#dfe5e2'})
-    add('text',{x:56,y:Y(y)+4,'text-anchor':'end'},String(Number(y.toPrecision(3))))
-    add('text',{x:X(x),y:270,'text-anchor':'middle'},String(Number(x.toPrecision(3))))
-  }
-  add('text',{x:334,y:298,'text-anchor':'middle'},`Concentration, ${model.unit} (● standard, × sample)`)
-  add('text',{x:64,y:16},'Absorbance')
-  add('path',{d:`M${X(model.low)} ${Y(model.intercept+model.slope*model.low)}L${X(model.high)} ${Y(model.intercept+model.slope*model.high)}`,stroke:'#1d5c4d','stroke-width':2})
-  for(const p of model.points)add('circle',{cx:X(p.x),cy:Y(p.y),r:4.5,fill:p.used?'#1d5c4d':'#fff',stroke:'#1d5c4d'})
-  for(const s of shown)add('path',{d:`M${X(s.measured)-5} ${Y(s.absorbance)-5}l10 10m0 -10l-10 10`,stroke:'#b4481e','stroke-width':2})
-  return svg
-}
+const settings=()=>({weighting:$('weighting').value,maxAbsorbance:$('maximum').value.trim()})
+const details=()=>Object.fromEntries(Object.keys(calibrationReport.detailFields).map(k=>[k,$('d-'+k).value]))
+const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-')}
+function drawing(svg){return document.importNode(new DOMParser().parseFromString(svg,'image/svg+xml').documentElement,true)}
 function show(data){
-  const limit=$('maximum').value.trim(),max=limit?tableMapping.typed(limit).value??NaN:null
-  const model=calibration.calibrate({standards:data.standards,weighting:$('weighting').value,unit:data.unit})
-  const estimates=data.samples.map(s=>calibration.estimate(model,s))
-  const basis=model.weighting==='none'?'residual':data.blanks.length>=3?'blank':'intercept'
-  const limits=calibration.limits(model,{basis,blanks:data.blanks})
-  const review=calibrationChecks.review({model,samples:estimates,limits,options:{maxAbsorbance:max}})
-  const count=v=>review.samples.filter(s=>s.verdict===v).length
-  const parts=[]
-  const summary=!estimates.length?'No samples are marked. The calibration line is shown below.'
-    :[[count('no problem found'),'with no problem found'],[count('review'),'to review'],[count('withheld'),'withheld']].filter(p=>p[0]).map(p=>p.join(' ')).join(', ').replace(/^/,`Of ${estimates.length} sample${estimates.length===1?'':'s'}: `)+'.'
-  parts.push(make('div',{className:'verdict'+(review.main?' review':'')},make('strong',{textContent:review.main?'Review before reporting. ':''}),review.main?review.main.message+' ':'',summary,review.main?'':' These checks do not show that a result is right.'))
-  if(estimates.length)parts.push(make('div',{className:'scroll'},make('table',{},make('thead',{},make('tr',{},...['Sample','Absorbance','Dilution ×',`Concentration, ${model.unit}`,'95% interval','Status'].map(t=>make('th',{textContent:t})))),
-    make('tbody',{},...estimates.map((s,i)=>{
-      const r=review.samples[i],held=r.verdict==='withheld',own=r.reasons.filter(t=>t!==review.main?.message)
-      const [value,half]=held?['Withheld','']:calibration.formatRange(s.concentration,s.interval.halfWidth).split(' ± ')
-      return make('tr',{},make('td',{textContent:s.id}),make('td',{textContent:digits(s.absorbance)+(s.readings.length>1?` (mean of ${s.readings.length})`:'')}),make('td',{textContent:digits(s.dilution)}),
-        make('td',{},make('strong',{textContent:value})),make('td',{textContent:held?'':'± '+half}),
-        make('td',{},make('span',{className:'tag '+(held?'withheld':r.verdict==='review'?'review':'ok'),textContent:held?'Withheld':r.verdict==='review'?'Review':'No problem found'}),own.length?' '+own.join(' '):''))
-    })))),make('p',{className:'quiet',textContent:'The interval covers the calibration line and the sample readings. It leaves out pipetting, dilution and sample preparation.'}))
-  parts.push(make('h3',{textContent:'Calibration line'}),make('div',{id:'chart'},chart(model,estimates)))
-  const basisText={residual:'the scatter about the line',intercept:'the uncertainty of the intercept',blank:'the blank readings'}[basis]
+  analysis=calibrationReport.analyse(data,settings())
+  const {model,limits,basis,review}=analysis,rows=calibrationReport.sampleRows(analysis),parts=[],{digits,two}=calibrationReport
+  parts.push(make('div',{className:'verdict'+(review.main?' review':'')},make('strong',{textContent:review.main?'Review before reporting. ':''}),review.main?review.main.message+' ':'',calibrationReport.summary(analysis),review.main?'':' These checks do not show that a result is right.'))
+  if(rows.length)parts.push(make('div',{className:'scroll'},make('table',{},make('thead',{},make('tr',{},...['Sample','Absorbance','Dilution ×',`Concentration, ${model.unit}`,'95% interval','Status'].map(t=>make('th',{textContent:t})))),
+    make('tbody',{},...rows.map(r=>make('tr',{},make('td',{textContent:r.id}),make('td',{textContent:r.absorbance}),make('td',{textContent:r.dilution}),
+      make('td',{},make('strong',{textContent:r.value})),make('td',{textContent:r.held?'':'± '+r.half}),
+      make('td',{},make('span',{className:'tag '+(r.held?'withheld':r.verdict==='review'?'review':'ok'),textContent:r.status}),r.reasons.length?' '+r.reasons.join(' '):'')))))),
+    make('p',{className:'quiet',textContent:'The interval covers the calibration line and the sample readings. It leaves out pipetting, dilution and sample preparation.'}))
+  parts.push(make('h3',{textContent:'Calibration line'}),make('div',{id:'chart'},drawing(calibrationReport.lineChart(analysis))))
   parts.push(make('p',{textContent:`A = ${digits(model.slope)} × C ${model.intercept<0?'−':'+'} ${digits(Math.abs(model.intercept))}. ${model.weightingLabel}. ${model.n} readings used, R² ${model.r2===null?'undefined':digits(model.r2)}.`+(model.zeroStandardsLeftOut?` ${model.zeroStandardsLeftOut} at zero left out of the weighted fit.`:'')+(data.wavelength?` Wavelength ${data.wavelength} nm.`:' Wavelength not given.')}),
-    make('p',{textContent:`Detection limit ${Number(limits.detection.toPrecision(2))} and quantitation limit ${Number(limits.quantitation.toPrecision(2))} ${model.unit} before dilution, from ${basisText}.`}))
+    make('p',{textContent:`Detection limit ${two(limits.detection)} and quantitation limit ${two(limits.quantitation)} ${model.unit} before dilution, from ${calibrationReport.basisText[basis]}.`}))
   const order=Object.keys(levelNames)
   parts.push(make('h3',{textContent:'Checks'}),make('table',{id:'checks'},make('tbody',{},...[...review.checks].sort((a,b)=>order.indexOf(a.level)-order.indexOf(b.level)).map(c=>
     make('tr',{className:c.level},make('td',{},make('span',{className:'tag',textContent:levelNames[c.level]})),make('td',{textContent:c.title}),make('td',{textContent:c.message}))))))
@@ -152,8 +124,24 @@ function update(){
   $('todo').hidden=data.ready
   $('todo').replaceChildren(...(data.ready?[]:[make('strong',{textContent:'Still needed'}),make('ul',{},...data.problems.slice(0,8).map(p=>make('li',{textContent:p.text})),data.problems.length>8?make('li',{textContent:`and ${data.problems.length-8} more`}):null)]))
   $('answer').replaceChildren()
-  if(data.ready)try{show(data)}catch(e){$('answer').replaceChildren(make('p',{className:'error',textContent:e.message}))}
+  analysis=null
+  if(data.ready)try{show(data)}catch(e){analysis=null;$('answer').replaceChildren(make('p',{className:'error',textContent:e.message}))}
+  $('report').hidden=!analysis
+  schedulePreview()
 }
+const currentProject=()=>calibrationReport.createProject({bytes,result,table,mapping,settings:settings(),details:details(),synthetic},analysis)
+const reportHtml=()=>calibrationReport.render(currentProject(),analysis)
+function schedulePreview(){
+  clearTimeout(previewTimer)
+  if(analysis)previewTimer=setTimeout(()=>{if(analysis)$('preview').srcdoc=reportHtml()},250)
+}
+function setSynthetic(value){synthetic=value;$('synthetic').hidden=!value}
+function save(text,name,type){
+  const link=make('a',{href:URL.createObjectURL(new Blob([text],{type})),download:name})
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+// Name saved files after the instrument file, using only safe characters.
+const savedName=end=>(fileName.replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{N} ._-]+/gu,' ').trim().slice(0,80)||'calibration')+end
 async function pick(input,use){
   const f=input.files[0],mine=++ticket
   if(!f)return
@@ -163,15 +151,27 @@ async function pick(input,use){
     if(mine===ticket)use(data,f.name)
   }catch(e){if(mine===ticket){if(input.id==='file')close();say(e.message,true)}}
 }
-$('file').onchange=()=>pick($('file'),(data,name)=>{$('synthetic').hidden=true;say('');openBytes(data,name)})
+$('file').onchange=()=>pick($('file'),(data,name)=>{setSynthetic(false);$('project').value='';say('');openBytes(data,name)})
 $('template').onchange=()=>pick($('template'),data=>{
   template=tableMapping.readTemplate(new TextDecoder().decode(data))
   if(!result){say('Template ready. Now open an instrument file.');return}
   useTemplate();showColumns();showRows();update()
 })
+$('project').onchange=()=>pick($('project'),data=>{
+  const p=calibrationReport.openProject(new TextDecoder().decode(data))
+  template=null;$('file').value='';$('template').value=''
+  ;({bytes,result,table,mapping}=p);fileName=result.file.name;decimalConfirmed=true
+  $('weighting').value=p.settings.weighting;$('maximum').value=p.settings.maxAbsorbance
+  for(const [k,v] of Object.entries(p.details))$('d-'+k).value=v
+  setSynthetic(p.synthetic)
+  for(const id of ['columns','rows','results'])$(id).hidden=false
+  refresh()
+  if(p.differences.length)say(`Project opened, but some numbers differ from those saved with version ${p.savedVersion}: ${p.differences.slice(0,6).join(', ')}${p.differences.length>6?' and more':''}. Check them before using this report.`,true)
+  else say(`Project opened and recalculated. All saved numbers match (version ${p.savedVersion}).`)
+})
 $('example').onclick=()=>{
-  ticket++;template=null;$('file').value='';$('template').value='';$('weighting').value='none';$('maximum').value=''
-  $('synthetic').hidden=false
+  ticket++;template=null;$('file').value='';$('template').value='';$('project').value='';$('weighting').value='none';$('maximum').value=''
+  setSynthetic(true)
   say('Example opened with every step filled in. Change anything to see what happens.')
   openBytes(new TextEncoder().encode(exampleFile),'instrument-export.csv')
   acceptColumns();mapping.unit='mg/L'
@@ -218,7 +218,16 @@ $('repeats').onchange=()=>{mapping.repeats=$('repeats').checked;update()}
 $('weighting').onchange=$('maximum').oninput=()=>update()
 $('saveTemplate').onclick=()=>{
   const data=tableMapping.toTemplate(result,table,mapping,{weighting:$('weighting').value,maxAbsorbance:$('maximum').value.trim()})
-  const link=make('a',{href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'})),download:'calibration-template.json'})
-  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+  save(JSON.stringify(data,null,2)+'\n','calibration-template.json','application/json')
+}
+for(const k of Object.keys(calibrationReport.detailFields))$('d-'+k).oninput=schedulePreview
+$('saveHtml').onclick=()=>save(reportHtml(),savedName(' report.html'),'text/html')
+$('saveCsv').onclick=()=>save(calibrationReport.toCSV(analysis),savedName(' results.csv'),'text/csv')
+$('saveProject').onclick=()=>save(JSON.stringify(currentProject(),null,2)+'\n',savedName(' project.json'),'application/json')
+$('print').onclick=()=>{
+  clearTimeout(previewTimer)
+  const frame=$('preview')
+  frame.onload=()=>{frame.onload=null;frame.contentWindow.focus();frame.contentWindow.print()}
+  frame.srcdoc=reportHtml()
 }
 if(location.hash==='#example')$('example').click()

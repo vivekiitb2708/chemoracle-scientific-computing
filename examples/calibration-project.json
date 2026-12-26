@@ -1,0 +1,146 @@
+{
+  "format": "calibration-project",
+  "projectVersion": 1,
+  "version": "1.1.0",
+  "synthetic": true,
+  "file": {
+    "name": "instrument-export.csv",
+    "bytes": 133,
+    "sha256": "ef91e4c21e3bce190950e8c850e7adfb908d21c75a95cd61dd461f686a9e7595",
+    "content": "U2FtcGxlIE5hbWUsNTAwIG5tICAgW0FdCkJsYW5rLDAuMDEyClN0ZCAxLDAuMTY5ClN0ZCAyLDAuMzM2ClN0ZCAzLDAuNDg3ClN0ZCA0LDAuNjUxClN0ZCA1LDAuODExClMxLDAuNDEyClMyLDAuMjY1ClMzLDAuNTk4ClM0LDAuOTMwCg=="
+  },
+  "reading": {
+    "separator": "comma",
+    "decimal": ".",
+    "table": 0
+  },
+  "mapping": {
+    "columns": {
+      "name": 0,
+      "absorbance": 1,
+      "concentration": null,
+      "dilution": null
+    },
+    "unit": "mg/L",
+    "wavelength": "500",
+    "repeats": false,
+    "rows": [
+      {
+        "line": 2,
+        "type": "blank",
+        "concentration": "",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 3,
+        "type": "standard",
+        "concentration": "2",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 4,
+        "type": "standard",
+        "concentration": "4",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 5,
+        "type": "standard",
+        "concentration": "6",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 6,
+        "type": "standard",
+        "concentration": "8",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 7,
+        "type": "standard",
+        "concentration": "10",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 8,
+        "type": "sample",
+        "concentration": "",
+        "dilution": "2",
+        "reason": ""
+      },
+      {
+        "line": 9,
+        "type": "sample",
+        "concentration": "",
+        "dilution": "1",
+        "reason": ""
+      },
+      {
+        "line": 10,
+        "type": "sample",
+        "concentration": "",
+        "dilution": "5",
+        "reason": ""
+      },
+      {
+        "line": 11,
+        "type": "sample",
+        "concentration": "",
+        "dilution": "2",
+        "reason": ""
+      }
+    ]
+  },
+  "settings": {
+    "weighting": "none",
+    "maxAbsorbance": ""
+  },
+  "details": {
+    "lab": "",
+    "title": "Example calibration report",
+    "analyst": "",
+    "instrument": "",
+    "measured": "",
+    "reported": "2026-12-26",
+    "comments": ""
+  },
+  "results": {
+    "slope": 0.0798857142857143,
+    "intercept": 0.011571428571428566,
+    "scatter": 0.003357294829386983,
+    "detection": 0.1386865353341189,
+    "quantitation": 0.4202622282852088,
+    "samples": [
+      {
+        "id": "S1",
+        "concentration": 10.025035765379112,
+        "halfWidth": 0.2520654123488273,
+        "verdict": "no problem found"
+      },
+      {
+        "id": "S2",
+        "concentration": 3.1723891273247493,
+        "halfWidth": 0.12858411969049705,
+        "verdict": "no problem found"
+      },
+      {
+        "id": "S3",
+        "concentration": 36.70422031473533,
+        "halfWidth": 0.6509606032951932,
+        "verdict": "no problem found"
+      },
+      {
+        "id": "S4",
+        "concentration": 22.993562231759654,
+        "halfWidth": null,
+        "verdict": "withheld"
+      }
+    ]
+  }
+}

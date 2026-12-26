@@ -12,6 +12,8 @@ Added a reader for instrument and spreadsheet text files. It handles UTF-16, tab
 
 Added **calibrate.html**. It opens an instrument file, asks the user to confirm columns and mark each row, and gives results for many samples in any unit. Settings can be saved as a template file. Nothing is chosen without confirmation.
 
+Added a printable calibration report, a CSV of results and a project file. Opening a project repeats the calculation from the original instrument file and lists any number that differs. These pages identify themselves as version 1.1.0.
+
 Ranges and limits no longer treat readings as more exact than their last printed digit. This only widens ranges for standards that fit almost perfectly. Concentrations are unchanged.
 
 ## 1.0 · Local pilot

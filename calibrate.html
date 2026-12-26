@@ -32,6 +32,7 @@ td select{min-width:120px}td input{min-width:92px}td.number,th.number{text-align
 .error{color:#a3271b;font-weight:600}
 .verdict{border-left:4px solid #1d5c4d;padding:6px 14px;margin:14px 0}.verdict.review,.verdict.withheld{border-color:#c26a12}
 .tag{font-weight:700;font-size:13px}.tag.review,.warning .tag{color:#9a4a00}.tag.withheld{color:#a3271b}.tag.ok,.pass .tag{color:#1d5c4d}.note .tag{color:#765300}.skipped{color:#5f6b67}
+iframe{width:100%;height:1080px;border:1px solid #d9e0dd;border-radius:6px;background:#fff;margin-top:10px}
 #chart svg{width:100%;max-width:620px;height:auto}
 .check{display:inline-flex;gap:8px;align-items:center;font-weight:400}.check input{width:auto}
 [hidden]{display:none!important}
@@ -52,6 +53,7 @@ td select{min-width:120px}td input{min-width:92px}td.number,th.number{text-align
   <div class="actions">
     <label>Instrument file<input type="file" id="file" accept=".csv,.txt,.tsv,.dat,.asc"></label>
     <label>Saved template (optional)<input type="file" id="template" accept=".json"></label>
+    <label>Or reopen a saved project<input type="file" id="project" accept=".json"></label>
     <button id="example" type="button">Try an example</button>
   </div>
   <p id="openMessage" role="status"></p>
@@ -108,8 +110,30 @@ td select{min-width:120px}td input{min-width:92px}td.number,th.number{text-align
   <div id="answer" aria-live="polite"></div>
   <div class="actions"><button id="saveTemplate" type="button">Save these settings as a template</button><span class="quiet">Holds column names, unit and named standards. No samples or readings.</span></div>
 </section>
+
+<section id="report" aria-labelledby="h-report" hidden>
+  <h2 id="h-report">5. Report</h2>
+  <p>Everything here is optional. Empty fields say "Not given".</p>
+  <div class="fields">
+    <label>Report title or number<input id="d-title" maxlength="120" autocomplete="off"></label>
+    <label>Laboratory<input id="d-lab" maxlength="120" autocomplete="off"></label>
+    <label>Analyst<input id="d-analyst" maxlength="120" autocomplete="off"></label>
+    <label>Instrument<input id="d-instrument" maxlength="160" autocomplete="off"></label>
+    <label>Measured on<input id="d-measured" type="date"></label>
+    <label>Report date<input id="d-reported" type="date"></label>
+  </div>
+  <label>Comments<textarea id="d-comments" rows="2" maxlength="600"></textarea></label>
+  <div class="actions">
+    <button id="print" type="button" class="main">Print or save as PDF</button>
+    <button id="saveHtml" type="button">Save report</button>
+    <button id="saveCsv" type="button">Save results as CSV</button>
+    <button id="saveProject" type="button">Save project</button>
+  </div>
+  <p class="quiet">The project holds your whole instrument file and every choice, so it can repeat the calculation. Treat it as you treat the original data.</p>
+  <iframe id="preview" title="Report preview" sandbox="allow-same-origin allow-modals"></iframe>
+</section>
 </main>
 <footer class="quiet"><p>Exploratory use. Not for diagnosing patients or releasing medicines. Vivek Kumar Verma · Independent AI-assisted software</p></footer>
-<script src="calibration.js"></script><script src="checks.js"></script><script src="reader.js"></script><script src="mapping.js"></script><script src="calibrate-ui.js"></script>
+<script src="calibration.js"></script><script src="checks.js"></script><script src="reader.js"></script><script src="mapping.js"></script><script src="calibration-report.js"></script><script src="calibrate-ui.js"></script>
 </body>
 </html>
