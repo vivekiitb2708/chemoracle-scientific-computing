@@ -11,7 +11,7 @@ test('preview uses the example CSV and withholds extrapolations across the slide
  }
  elements.sample.value='.412'
  const context={document:{getElementById:id=>elements[id]}}
- vm.runInNewContext(read('engine.js')+'\n'+read('preview.js'),context)
+ vm.runInNewContext(read('calibration.js')+'\n'+read('engine.js')+'\n'+read('preview.js'),context)
  assert.equal(elements.answer.textContent,'10.03 mg/L')
  assert.equal(vm.runInNewContext('standards',context),read('examples/standards.csv').trim().split('\n').slice(1).join('\n'))
  for(let i=0;i<=1000;i++){

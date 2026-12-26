@@ -22,12 +22,24 @@ function chart(r,res){
  rows.forEach(([x,y],i)=>{const v=res?residuals[i]:y;s+=`<circle cx="${X(x)}" cy="${Y(v)}" r="5" fill="#ffc585"><title>${x} mg/L · ${fmt(v)}</title></circle>`})
  return s+'</g></svg>'
 }
+// Show the result to the same decimal place as its two-figure interval.
+function withRange(value,half){
+ if(!(half>0))return fmt(value)+' ± 0'
+ const places=Math.min(12,Math.max(0,1-Math.floor(Math.log10(Number(half.toPrecision(2))))))
+ return value.toFixed(places)+' ± '+Number(half.toPrecision(2)).toFixed(places)
+}
+function rangeText({interval:i,limits:l,original}){
+ const two=v=>Number(v.toPrecision(2)),low=l.belowStandards?' These limits lie below the lowest standard, so they are estimates outside the tested range.':''
+ return (i?`<p id=interval><strong>95% interval: ${withRange(original,i.halfWidth)} mg/L</strong><br>Assumes the standards follow a straight line. Covers the calibration line and one sample reading. Leaves out pipetting, dilution and sample preparation.${i.reliable?'':' The slope is too uncertain for this interval to be trusted. Add standards or readings.'}</p>`:'')+
+  `<p id=limits>Detection limit ${two(l.detection)} mg/L · quantitation limit ${two(l.quantitation)} mg/L, in the diluted sample, from the scatter about the line.${low}</p>`
+}
 function update(){
  const panel=el('result')
  try{
  const r=fit(el('data').value,el('reading').value,el('dilution').value)
  panel.innerHTML=`<div class=line><div><small>ORIGINAL · mg/L</small><b>${r.outside?'Withheld':fmt(r.original)}</b></div><div><small>DILUTED · mg/L</small><b>${fmt(r.c)}</b></div><div><small>R²</small><b>${fmt(r.r2)}</b></div></div>
  <p class="${r.outside?'warn':''}">${r.outside?'Extrapolation only. Recheck the sample within the calibration range.':'Within the fitted range. Inspect residuals before reporting.'}</p>
+ ${rangeText(r)}
  <small>ABSORBANCE vs CONCENTRATION (mg/L)</small>${chart(r,false)}
  <small>RESIDUALS (OBSERVED − FITTED) vs CONCENTRATION (mg/L)</small>${chart(r,true)}
  <p>A = ${fmt(r.m)} × C ${r.b<0?'−':'+'} ${fmt(Math.abs(r.b))} · C₀ = (A − intercept) × ${r.d} / slope</p>

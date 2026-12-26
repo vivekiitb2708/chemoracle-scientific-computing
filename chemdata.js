@@ -1,4 +1,5 @@
 'use strict'
+const lineEngine=typeof module!=='undefined'?require('./calibration'):calibration
 const modes = {
   regression: ['Linear fit','x,y','1,2.1\n2,3.9\n3,6.2\n4,7.8\n5,10.1'],
   kinetics: ['Reaction order','time_s,mol_L','0,1\n10,0.71\n20,0.50\n30,0.36\n40,0.25\n50,0.18'],
@@ -22,16 +23,9 @@ function parseSeries(mode,text) {
   })
 }
 function linear(x,y) {
-  const X=mean(x), Y=mean(y), dx=x.map(v=>v-X), dy=y.map(v=>v-Y)
-  if(new Set(x).size<3 || Math.max(...dx)-Math.min(...dx)<=1e-12*Math.max(...x.map(Math.abs)))
-    throw Error('Use at least three sufficiently distinct x values.')
-  const slope=sum(dx.map((v,i)=>v*dy[i]))/ss(dx)
-  const predicted=dx.map(v=>Y+slope*v)
-  const residuals=y.map((v,i)=>v-predicted[i])
-  const rss=ss(residuals)
-  return {predicted,residuals,metrics:{Slope:slope,Intercept:Y-slope*X,
-    'Slope SE':Math.sqrt(rss/(x.length-2)/ss(dx)),
-    'R²':new Set(y).size===1?null:1-rss/ss(dy),'RMSE':Math.sqrt(rss/x.length)}}
+  const {slope,intercept,slopeSE,r2,rss,fitted,residuals}=lineEngine.line(x,y)
+  return {predicted:fitted,residuals,metrics:{Slope:slope,Intercept:intercept,
+    'Slope SE':slopeSE,'R²':r2,'RMSE':Math.sqrt(rss/x.length)}}
 }
 function analyse(mode,text) {
   const rows=parseSeries(mode,text).sort((a,b)=>a[0]-b[0])

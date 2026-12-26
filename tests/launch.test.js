@@ -42,7 +42,7 @@ test('home widgets render and enquiry excludes measurements',()=>{
  elements.kind.value='uv';elements.runs.valueAsNumber=7789
  elements.before.valueAsNumber=20;elements.after.valueAsNumber=10
  const context=vm.createContext({document:{getElementById:id=>elements[id]}})
- for(const file of ['engine.js','preview.js','geometry.js','pilot.js']){
+ for(const file of ['calibration.js','engine.js','preview.js','geometry.js','pilot.js']){
    elements.sample.value=0.412
    for(const k of Object.values(elements))k.setAttribute=()=>{}
    vm.runInContext(read(file),context)
