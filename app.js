@@ -22,15 +22,9 @@ function chart(r,res){
  rows.forEach(([x,y],i)=>{const v=res?residuals[i]:y;s+=`<circle cx="${X(x)}" cy="${Y(v)}" r="5" fill="#ffc585"><title>${x} mg/L · ${fmt(v)}</title></circle>`})
  return s+'</g></svg>'
 }
-// Show the result to the same decimal place as its two-figure interval.
-function withRange(value,half){
- if(!(half>0))return fmt(value)+' ± 0'
- const places=Math.min(12,Math.max(0,1-Math.floor(Math.log10(Number(half.toPrecision(2))))))
- return value.toFixed(places)+' ± '+Number(half.toPrecision(2)).toFixed(places)
-}
 function rangeText({interval:i,limits:l,original}){
  const two=v=>Number(v.toPrecision(2)),low=l.belowStandards?' These limits lie below the lowest standard, so they are estimates outside the tested range.':''
- return (i?`<p id=interval><strong>95% interval: ${withRange(original,i.halfWidth)} mg/L</strong><br>Assumes the standards follow a straight line. Covers the calibration line and one sample reading. Leaves out pipetting, dilution and sample preparation.${i.reliable?'':' The slope is too uncertain for this interval to be trusted. Add standards or readings.'}</p>`:'')+
+ return (i?`<p id=interval><strong>95% interval: ${calibration.formatRange(original,i.halfWidth)} mg/L</strong><br>Assumes the standards follow a straight line. Covers the calibration line and one sample reading. Leaves out pipetting, dilution and sample preparation.${i.reliable?'':' The slope is too uncertain for this interval to be trusted. Add standards or readings.'}</p>`:'')+
   `<p id=limits>Detection limit ${two(l.detection)} mg/L · quantitation limit ${two(l.quantitation)} mg/L, in the diluted sample, from the ${l.basis==='intercept'?'uncertainty of the intercept':'scatter about the line'}.${low}</p>`
 }
 const levelNames={warning:'Warning',note:'Note',pass:'No issue',skipped:'Not tested'}

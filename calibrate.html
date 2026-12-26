@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemOracle · Calibrate from a file</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#1c2422;font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:18px;padding-bottom:18px}
+header a{color:#1d5c4d}header strong{font-size:19px;margin-right:auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:18px 0 6px}h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:22px 0 6px}
+section{background:#fff;border:1px solid #d9e0dd;border-radius:10px;padding:22px;margin:18px 0}
+p{margin:6px 0 12px;max-width:72ch}.quiet{color:#56625e}
+label{display:block;font-weight:600;font-size:14px}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #9fb0aa;border-radius:6px;padding:8px 10px;background:#fff}
+input,select,textarea{width:100%;font-weight:400}
+input:disabled{background:#eef1f0;border-color:#dbe2df}
+button{cursor:pointer}button:hover{border-color:#1d5c4d}button.main{background:#1d5c4d;border-color:#1d5c4d;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #e0a33a;outline-offset:1px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.hint{display:block;font-weight:400;font-size:13px;color:#56625e;margin-top:3px}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid #d9e0dd;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e4e9e7;vertical-align:middle}
+th{background:#eef2f0;position:sticky;top:0;font-size:13px;z-index:1}
+td select{min-width:120px}td input{min-width:92px}td.number,th.number{text-align:right;font-variant-numeric:tabular-nums}
+.synthetic{background:#fff0d9;border-radius:6px;padding:9px 12px;font-weight:600}
+.todo{border-left:4px solid #d08a1d;padding:4px 14px;margin:16px 0}.todo ul{margin:4px 0;padding-left:20px}
+.error{color:#a3271b;font-weight:600}
+.verdict{border-left:4px solid #1d5c4d;padding:6px 14px;margin:14px 0}.verdict.review,.verdict.withheld{border-color:#c26a12}
+.tag{font-weight:700;font-size:13px}.tag.review,.warning .tag{color:#9a4a00}.tag.withheld{color:#a3271b}.tag.ok,.pass .tag{color:#1d5c4d}.note .tag{color:#765300}.skipped{color:#5f6b67}
+#chart svg{width:100%;max-width:620px;height:auto}
+.check{display:inline-flex;gap:8px;align-items:center;font-weight:400}.check input{width:auto}
+[hidden]{display:none!important}
+@media(max-width:600px){section{padding:16px}}
+@media print{body{background:#fff}header,.actions,#open,#columns,#rows,footer{display:none}section{border:0;padding:0}.scroll{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header><strong>ChemOracle</strong><a href="lab.html">Quick calibration</a><a href="index.html">Home</a></header>
+<main>
+<h1>Calibrate from an instrument file</h1>
+<p>Open the file your spectrophotometer exported. Confirm the columns, mark the standards and get a result for every sample. Everything stays on this computer.</p>
+<p class="synthetic" id="synthetic" hidden>SYNTHETIC EXAMPLE. Not a real analysis.</p>
+
+<section id="open" aria-labelledby="h-open">
+  <h2 id="h-open">1. Open the file</h2>
+  <p class="quiet">CSV, TXT or TSV. Save Excel workbooks as CSV first.</p>
+  <div class="actions">
+    <label>Instrument file<input type="file" id="file" accept=".csv,.txt,.tsv,.dat,.asc"></label>
+    <label>Saved template (optional)<input type="file" id="template" accept=".json"></label>
+    <button id="example" type="button">Try an example</button>
+  </div>
+  <p id="openMessage" role="status"></p>
+</section>
+
+<section id="columns" aria-labelledby="h-columns" hidden>
+  <h2 id="h-columns">2. Confirm how it was read</h2>
+  <p id="readAs"></p>
+  <ul id="readWarnings"></ul>
+  <div class="fields">
+    <label>Table<select id="table"></select></label>
+    <label>Separator<select id="separator"></select></label>
+    <label>Decimal mark<select id="decimal"></select></label>
+  </div>
+  <div class="fields">
+    <label>Absorbance column<select id="c-absorbance"></select></label>
+    <label>Sample name column<select id="c-name"></select></label>
+    <label>Concentration column<select id="c-concentration"></select><span class="hint">For standards, if the file has it</span></label>
+    <label>Dilution column<select id="c-dilution"></select><span class="hint">If the file has it</span></label>
+  </div>
+  <div class="fields">
+    <label>Concentration unit<input id="unit" list="units" maxlength="30" autocomplete="off"><span class="hint">Unit of the standards</span></label>
+    <label>Wavelength, nm<input id="wavelength" inputmode="decimal" autocomplete="off"><span class="hint">Optional</span></label>
+  </div>
+  <datalist id="units"><option value="mg/L"><option value="µg/L"><option value="µg/mL"><option value="mmol/L"><option value="µmol/L"><option value="ppm"></datalist>
+  <div class="actions"><button id="acceptColumns" type="button">Use suggestions</button><span id="columnSuggestions" class="quiet"></span></div>
+</section>
+
+<section id="rows" aria-labelledby="h-rows" hidden>
+  <h2 id="h-rows">3. Mark each row</h2>
+  <p>Blanks are used as standards at zero. Rows you leave out are listed with the results.</p>
+  <div class="actions">
+    <button id="acceptRows" type="button">Use suggestions</button>
+    <button id="restSamples" type="button">Mark the rest as samples</button>
+    <button id="clearRows" type="button">Clear marks</button>
+  </div>
+  <p id="rowSuggestions" class="quiet"></p>
+  <div class="scroll"><table><thead><tr><th>Line</th><th>Name</th><th class="number">Absorbance</th><th>Use as</th><th>Concentration <span id="unitHead"></span></th><th>Dilution ×</th><th>Reason if left out</th></tr></thead><tbody id="body"></tbody></table></div>
+  <div class="actions">
+    <label>Paste concentrations of the standards, in table order<textarea id="paste" rows="2"></textarea></label>
+    <button id="applyPaste" type="button">Fill in</button>
+  </div>
+  <p id="pasteMessage" class="error" role="alert"></p>
+  <label class="check" id="repeatsBox" hidden><input type="checkbox" id="repeats"><span id="repeatsText"></span></label>
+</section>
+
+<section id="results" aria-labelledby="h-results" hidden>
+  <h2 id="h-results">4. Results</h2>
+  <div class="fields" id="settings">
+    <label>Weighting<select id="weighting"><option value="none">None</option><option value="1/x">1/x</option><option value="1/x2">1/x²</option></select></label>
+    <label>Absorbance limit<input id="maximum" inputmode="decimal" placeholder="Optional" autocomplete="off"></label>
+  </div>
+  <div id="todo" class="todo" role="status"></div>
+  <div id="answer" aria-live="polite"></div>
+  <div class="actions"><button id="saveTemplate" type="button">Save these settings as a template</button><span class="quiet">Holds column names, unit and named standards. No samples or readings.</span></div>
+</section>
+</main>
+<footer class="quiet"><p>Exploratory use. Not for diagnosing patients or releasing medicines. Vivek Kumar Verma · Independent AI-assisted software</p></footer>
+<script src="calibration.js"></script><script src="checks.js"></script><script src="reader.js"></script><script src="mapping.js"></script><script src="calibrate-ui.js"></script>
+</body>
+</html>

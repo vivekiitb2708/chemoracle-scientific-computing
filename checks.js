@@ -16,15 +16,7 @@ const calibrationChecks=(()=>{
     return [...map].sort((a,b)=>a[0]-b[0]).map(([x,items])=>({x,items,mean:mean(items.map(p=>p.y))}))
   }
 
-  // Readings are printed to a few decimals. Scatter smaller than that rounding means nothing,
-  // so no check may treat the readings as more precise than their last printed digit.
-  function rounding(points){
-    const places=points.map(({y})=>{
-      const m=String(y).match(/^-?\d*\.?(\d*)(?:e([+-]\d+))?$/)
-      return m?m[1].length-Number(m[2]||0):0
-    })
-    return 10**(-2*Math.max(...places))/12
-  }
+  const rounding=points=>engine.rounding(points.map(p=>p.y))
 
   // Is a curve a clearly better fit than the line? Adds one squared term and tests it.
   function curvature(model){
@@ -132,7 +124,7 @@ const calibrationChecks=(()=>{
     if(cause){add('curve',curveTitle,'skipped',after);add('standard',oddTitle,'skipped',after)}
     else{
       const curveWorse=curve&&curve.p<o.warningLevel&&curve.p<=(odd?odd.p:1),oddWorse=!curveWorse&&odd&&odd.p<o.warningLevel
-      const name=odd&&odd.point&&`${amount(odd.point.x)} standard (row ${odd.point.row})`
+      const name=odd&&odd.point&&`${amount(odd.point.x)} standard (${odd.point.label||'row '+odd.point.row})`
       const read=odd&&odd.point&&`It reads back as ${amount(odd.point.readBack)}.`
       const bend=curve&&`from the line by up to ${percent(curve.difference)}`
       if(curveWorse)warn('curve',curveTitle,`The standards bend away from a straight line. A curve through them differs ${bend}. Use a narrower range or a curved method.`,{p:curve.p,difference:curve.difference})
@@ -157,6 +149,7 @@ const calibrationChecks=(()=>{
     else if(model.slopeUncertainty>0.05)warn('slope','Slope','The slope is too uncertain for the 95% interval to be trusted. Add standards or readings.')
     else add('slope','Slope','pass','The slope is known well enough for the 95% interval.')
 
+    if(model.limitedByRounding)add('rounding','Printed digits','note','The standards fit better than their last printed digit can show. The ranges and limits use the rounding of that digit instead.')
     if(levels.length<5)add('levels','Number of standards','note',`There are ${levels.length} different concentrations. Use at least five to judge a straight line.`)
     else add('levels','Number of standards','pass',`There are ${levels.length} different concentrations.`)
     const fewest=Math.min(...levels.map(l=>l.items.length)),spread=scatter(model)
